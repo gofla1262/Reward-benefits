@@ -172,7 +172,14 @@ def _apply_executive_styles():
             background-color: transparent !important;
         }}
 
-        /* 개별 태그([data-baseweb="tag"]) 블록 색상 강제 지정 */
+        /* rgb(197, 57, 72) 테마 붉은색 제거 — 사이드바 멀티셀렉트 태그 */
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[role="button"],
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] button[data-rac],
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-rac][aria-pressed="true"],
+        section[data-testid="stSidebar"] [data-baseweb="select"] button[data-rac],
+        section[data-testid="stSidebar"] [data-baseweb="select"] [data-rac][aria-pressed="true"],
+        section[data-testid="stSidebar"] [data-baseweb="select"] [role="button"],
         section[data-testid="stSidebar"] [data-baseweb="tag"],
         section[data-testid="stSidebar"] span[data-baseweb="tag"],
         section[data-testid="stSidebar"] div[data-baseweb="tag"],
@@ -180,11 +187,18 @@ def _apply_executive_styles():
             background-color: #3B4363 !important;
             background: #3B4363 !important;
             background-image: none !important;
-            border: 1px solid #5B6794 !important;
+            border: 1px solid #636F99 !important;
             border-radius: 6px !important;
             color: #F8FAFC !important;
         }}
 
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[role="button"] *,
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] button[data-rac] *,
+        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-rac][aria-pressed="true"] *,
+        section[data-testid="stSidebar"] [data-baseweb="select"] button[data-rac] *,
+        section[data-testid="stSidebar"] [data-baseweb="select"] [data-rac][aria-pressed="true"] *,
+        section[data-testid="stSidebar"] [data-baseweb="select"] [role="button"] *,
         section[data-testid="stSidebar"] [data-baseweb="tag"] *,
         section[data-testid="stSidebar"] [data-baseweb="tag"] span,
         section[data-testid="stSidebar"] [data-baseweb="tag"] div,
@@ -194,8 +208,9 @@ def _apply_executive_styles():
             background-color: transparent !important;
             background: transparent !important;
             background-image: none !important;
-            border: none !important;
+            border-color: transparent !important;
             color: #F8FAFC !important;
+            fill: #F8FAFC !important;
         }}
 
         section[data-testid="stSidebar"] [data-baseweb="tag"] svg,
@@ -209,11 +224,11 @@ def _apply_executive_styles():
             accent-color: #7AA6CC;
         }}
 
-        /* 탭 글씨 및 밑줄: 비활성 탭은 밝은 회색(#E2E8F0), 활성 탭은 스틸 블루(#7AA6CC) */
+        /* 탭 글씨 및 활성 밑줄 보정 */
         div[data-testid="stTabs"] [role="tablist"] button[role="tab"],
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"],
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"],
         .stApp [data-testid="stTabs"] button[role="tab"],
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"] {{
+        .stApp [data-testid="stTabs"] button[role="tab"] {{
             color: #E2E8F0 !important;
             background-color: transparent !important;
             font-weight: 500 !important;
@@ -221,13 +236,10 @@ def _apply_executive_styles():
         }}
 
         div[data-testid="stTabs"] [role="tablist"] button[role="tab"] *,
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"] *,
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"] *,
         .stApp [data-testid="stTabs"] button[role="tab"] p,
         .stApp [data-testid="stTabs"] button[role="tab"] span,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"] p,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"] span,
-        .stApp [data-testid="stTabs"] button[role="tab"] div,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"] div {{
+        .stApp [data-testid="stTabs"] button[role="tab"] div {{
             color: #E2E8F0 !important;
             opacity: 1 !important;
         }}
@@ -241,11 +253,10 @@ def _apply_executive_styles():
         }}
 
         div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"],
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"],
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"],
         div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"] *,
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] *,
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] *,
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] span,
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] div {{
