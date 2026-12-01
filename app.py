@@ -107,11 +107,14 @@ def _apply_executive_styles():
             z-index: 999999 !important;
         }}
 
-        /* 사이드바 배경 및 내부 요소 */
+        /* 사이드바 배경 및 내부 요소 (남색 계열 통일) */
         .stApp [data-testid="stSidebar"],
-        section[data-testid="stSidebar"] {{
+        section[data-testid="stSidebar"],
+        section[data-testid="stSidebar"] > div {{
             background-color: #25293A !important;
+            background: #25293A !important;
             border-right: 1px solid #3D4561 !important;
+            color: #E2E8F0 !important;
         }}
 
         .stApp [data-testid="stSidebar"] label,
@@ -140,48 +143,70 @@ def _apply_executive_styles():
 
         /* 전체 필터 초기화 버튼 */
         .stApp [data-testid="stSidebar"] .stButton > button {{
-            background-color: #464F70 !important;
-            background: #464F70 !important;
+            background-color: #3B4363 !important;
+            background: #3B4363 !important;
             color: #F8FAFC !important;
-            border: 1px solid #636F99 !important;
+            border: 1px solid #5B668E !important;
             border-radius: 8px !important;
         }}
 
         .stApp [data-testid="stSidebar"] .stButton > button:hover {{
-            background-color: #535E85 !important;
-            background: #535E85 !important;
+            background-color: #49537A !important;
+            background: #49537A !important;
             color: #FFFFFF !important;
         }}
 
-        /* 멀티셀렉트 바깥 입력 박스(컨테이너는 깔끔하게 유지) */
-        section[data-testid="stSidebar"] [data-baseweb="select"] > div:first-child,
-        .stApp [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-            background-color: #2A3044 !important;
-            border: 1px solid #3E4763 !important;
+        /* 사이드바 멀티셀렉트 입력박스 및 내부 요소(남색 계열 + 흰색 네모 제거) */
+        section[data-testid="stSidebar"] [data-baseweb="select"],
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div > div {{
+            background-color: #2D3348 !important;
+            background: #2D3348 !important;
+            border-color: #454E70 !important;
+            color: #F1F5F9 !important;
+        }}
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div:first-child {{
+            background-color: #2D3348 !important;
+            background: #2D3348 !important;
+            border: 1px solid #454E70 !important;
             border-radius: 8px !important;
             color: #F1F5F9 !important;
         }}
 
-        .stApp [data-testid="stSidebar"] [data-baseweb="select"] > div > div {{
-            background-color: transparent !important;
-            border: none !important;
-        }}
-
-        .stApp [data-testid="stSidebar"] [data-baseweb="select"] input {{
+        section[data-testid="stSidebar"] [data-baseweb="select"] input,
+        section[data-testid="stSidebar"] [data-baseweb="select"] span,
+        section[data-testid="stSidebar"] [data-baseweb="select"] div[role="button"] {{
             color: #F1F5F9 !important;
+        }}
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] input {{
             background-color: transparent !important;
         }}
 
-        /* 사이드바 멀티셀렉트 태그 정리 */
-        section[data-testid="stSidebar"] [data-baseweb="tag"] {{
+        /* 사이드바 멀티셀렉트 태그(남색 계열로 통일) */
+        section[data-testid="stSidebar"] [data-baseweb="tag"],
+        section[data-testid="stSidebar"] [data-baseweb="tag"] > span,
+        section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
             background-color: #3B4363 !important;
-            border: 1px solid #636F99 !important;
+            background: #3B4363 !important;
+            border: 1px solid #5E6A94 !important;
             border-radius: 6px !important;
             color: #F8FAFC !important;
         }}
 
-        section[data-testid="stSidebar"] [data-baseweb="tag"] span {{
+        section[data-testid="stSidebar"] [data-baseweb="tag"] span,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] svg {{
             color: #F8FAFC !important;
+            fill: #F8FAFC !important;
+            background-color: transparent !important;
+        }}
+
+        /* 사이드바 멀티셀렉트 우측 클리어/드롭다운 아이콘 영역 */
+        section[data-testid="stSidebar"] [data-baseweb="select"] svg {{
+            color: #C4CAE0 !important;
+            fill: #C4CAE0 !important;
+            background-color: transparent !important;
         }}
 
         .stApp [data-testid="stSidebar"] input[type="checkbox"]:checked {{
