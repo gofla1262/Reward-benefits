@@ -3292,7 +3292,6 @@ if __name__ == "__main__":
     sidebar_res = render_sidebar()
 
     st.title("리워드 혜택 의사결정 대시보드")
-   st.write("CSS 적용 테스트")
     st.markdown(
         '<div class="exec-header-sub">경영진 보고용 요약 · 오퍼 효율, 채널·세그먼트 반응 및 실행 액션</div>',
         unsafe_allow_html=True,
