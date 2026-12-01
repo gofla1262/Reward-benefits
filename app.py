@@ -172,114 +172,37 @@ def _apply_executive_styles():
             background-color: transparent !important;
         }}
 
-        /* rgb(197, 57, 72) 테마 붉은색 제거 — 사이드바 멀티셀렉트 태그 */
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[role="button"],
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] button[data-rac],
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-rac][aria-pressed="true"],
-        section[data-testid="stSidebar"] [data-baseweb="select"] button[data-rac],
-        section[data-testid="stSidebar"] [data-baseweb="select"] [data-rac][aria-pressed="true"],
-        section[data-testid="stSidebar"] [data-baseweb="select"] [role="button"],
-        section[data-testid="stSidebar"] [data-baseweb="tag"],
-        section[data-testid="stSidebar"] span[data-baseweb="tag"],
-        section[data-testid="stSidebar"] div[data-baseweb="tag"],
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] {{
+        /* 사이드바 멀티셀렉트 태그 정리 */
+        section[data-testid="stSidebar"] [data-baseweb="tag"] {{
             background-color: #3B4363 !important;
-            background: #3B4363 !important;
-            background-image: none !important;
             border: 1px solid #636F99 !important;
             border-radius: 6px !important;
             color: #F8FAFC !important;
         }}
 
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[role="button"] *,
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] button[data-rac] *,
-        section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-rac][aria-pressed="true"] *,
-        section[data-testid="stSidebar"] [data-baseweb="select"] button[data-rac] *,
-        section[data-testid="stSidebar"] [data-baseweb="select"] [data-rac][aria-pressed="true"] *,
-        section[data-testid="stSidebar"] [data-baseweb="select"] [role="button"] *,
-        section[data-testid="stSidebar"] [data-baseweb="tag"] *,
-        section[data-testid="stSidebar"] [data-baseweb="tag"] span,
-        section[data-testid="stSidebar"] [data-baseweb="tag"] div,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > span,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > div,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span[title] {{
-            background-color: transparent !important;
-            background: transparent !important;
-            background-image: none !important;
-            border-color: transparent !important;
+        section[data-testid="stSidebar"] [data-baseweb="tag"] span {{
             color: #F8FAFC !important;
-            fill: #F8FAFC !important;
-        }}
-
-        section[data-testid="stSidebar"] [data-baseweb="tag"] svg,
-        section[data-testid="stSidebar"] [data-baseweb="tag"] path,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg {{
-            color: #F8FAFC !important;
-            fill: #F8FAFC !important;
         }}
 
         .stApp [data-testid="stSidebar"] input[type="checkbox"]:checked {{
             accent-color: #7AA6CC;
         }}
 
-        /* 탭 글씨 및 활성 밑줄 보정 */
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"],
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"],
-        .stApp [data-testid="stTabs"] button[role="tab"],
-        .stApp [data-testid="stTabs"] button[role="tab"] {{
-            color: #E2E8F0 !important;
-            background-color: transparent !important;
-            font-weight: 500 !important;
-            opacity: 1 !important;
-        }}
-
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"] *,
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"] *,
-        .stApp [data-testid="stTabs"] button[role="tab"] p,
-        .stApp [data-testid="stTabs"] button[role="tab"] span,
-        .stApp [data-testid="stTabs"] button[role="tab"] div {{
+        /* 탭 텍스트 및 활성 밑줄 정리 */
+        button[role="tab"] p,
+        button[role="tab"] span {{
             color: #E2E8F0 !important;
             opacity: 1 !important;
         }}
 
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"]:hover,
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"]:hover *,
-        .stApp [data-testid="stTabs"] button[role="tab"]:hover,
-        .stApp [data-testid="stTabs"] button[role="tab"]:hover p,
-        .stApp [data-testid="stTabs"] button[role="tab"]:hover span {{
-            color: #FFFFFF !important;
-        }}
-
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"],
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"],
-        div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"] *,
-        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] *,
-        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
-        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
-        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] span,
-        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] div {{
+        button[role="tab"][aria-selected="true"] p,
+        button[role="tab"][aria-selected="true"] span {{
             color: #7AA6CC !important;
             font-weight: 600 !important;
-            opacity: 1 !important;
         }}
 
-        div[data-testid="stTabs"] [data-testid="stTabHighlight"],
-        div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
-        .stApp [data-testid="stTabs"] div[data-testid="stTabHighlight"],
-        .stApp [data-testid="stTabs"] div[data-baseweb="tab-highlight"] {{
+        [data-testid="stTabHighlight"] {{
             background-color: #7AA6CC !important;
-            background: #7AA6CC !important;
-            height: 2px !important;
-        }}
-
-        div[data-testid="stTabs"] [data-testid="stTabBorder"],
-        div[data-testid="stTabs"] [data-baseweb="tab-border"],
-        .stApp [data-testid="stTabs"] div[data-testid="stTabBorder"],
-        .stApp [data-testid="stTabs"] div[data-baseweb="tab-border"] {{
-            background-color: #4A526D !important;
-            background: #4A526D !important;
         }}
 
         /* 데이터 업로드(stFileUploader) 드롭존 및 버튼 */
