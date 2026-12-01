@@ -54,7 +54,7 @@ OFFER_TYPE_COLORS = {
 
 
 def _apply_executive_styles():
-    """인디고-슬레이트 테마, 접고 펼칠 수 있는 사이드바 토글, 탭/업로더/균일 카드 스타일 적용"""
+    """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 적용"""
     st.markdown(
         f"""
         <style>
@@ -66,11 +66,19 @@ def _apply_executive_styles():
             font-family: {FONT_FAMILY_CSS};
         }}
 
-        .stApp p, .stApp div, .stApp span, .stApp label, .stApp li {{
+        /* 아이콘 span은 Material 폰트를 유지해 글자(keyboard_double_arrow_right 등) 노출 방지 */
+        .stApp p, .stApp label, .stApp li,
+        .stApp button:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]) {{
             font-family: {FONT_FAMILY_CSS};
         }}
 
-        /* 헤더 배경은 투명화하되 사이드바 열기/닫기 버튼은 보이게 유지 */
+        [data-testid="stIconMaterial"],
+        .material-symbols-rounded,
+        .material-symbols-outlined {{
+            font-family: "Material Symbols Rounded", "Material Symbols Outlined" !important;
+        }}
+
+        /* 헤더 투명화 및 사이드바 열기/닫기 버튼 노출 */
         header[data-testid="stHeader"] {{
             background: transparent !important;
             border-bottom: none !important;
@@ -82,10 +90,10 @@ def _apply_executive_styles():
         }}
 
         [data-testid="collapsedControl"],
-        [data-testid="stSidebarCollapseButton"],
-        button[data-testid="stBaseButton-headerNoPadding"],
-        button[kind="header"] {{
+        [data-testid="stSidebarCollapseButton"] {{
             display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             visibility: visible !important;
             opacity: 1 !important;
             color: #FFFFFF !important;
@@ -95,18 +103,22 @@ def _apply_executive_styles():
             z-index: 999999 !important;
         }}
 
+        /* 사이드바 배경 및 내부 안내 박스/필터 스타일 */
         [data-testid="stSidebar"] {{
             background-color: #232738 !important;
             border-right: 1px solid #4A5273 !important;
         }}
 
-        [data-testid="stSidebar"] * {{
-            color: #F1F5F9;
-        }}
-
+        [data-testid="stSidebar"] [data-testid="stAlert"],
         [data-testid="stSidebar"] .stAlert {{
             background-color: #323850 !important;
             border: 1px solid #6B74AA !important;
+            color: #F8FAFC !important;
+        }}
+
+        [data-testid="stSidebar"] [data-testid="stAlert"] p,
+        [data-testid="stSidebar"] [data-testid="stAlert"] span,
+        [data-testid="stSidebar"] [data-testid="stAlert"] div {{
             color: #F8FAFC !important;
         }}
 
@@ -121,14 +133,30 @@ def _apply_executive_styles():
         }}
 
         /* 탭(stTabs) 색상 및 활성 밑줄 */
+        button[role="tab"],
         button[data-baseweb="tab"] {{
             color: #C4CAE0 !important;
             font-weight: 600 !important;
         }}
 
+        button[role="tab"] p,
+        button[role="tab"] span,
+        button[data-baseweb="tab"] p,
+        button[data-baseweb="tab"] span {{
+            color: #C4CAE0 !important;
+        }}
+
+        button[role="tab"][aria-selected="true"],
         button[data-baseweb="tab"][aria-selected="true"] {{
             color: #FFFFFF !important;
             font-weight: 700 !important;
+        }}
+
+        button[role="tab"][aria-selected="true"] p,
+        button[role="tab"][aria-selected="true"] span,
+        button[data-baseweb="tab"][aria-selected="true"] p,
+        button[data-baseweb="tab"][aria-selected="true"] span {{
+            color: #FFFFFF !important;
         }}
 
         div[data-testid="stTabHighlight"] {{
@@ -137,6 +165,11 @@ def _apply_executive_styles():
         }}
 
         /* 데이터 업로드(stFileUploader) 드롭존 및 버튼 */
+        [data-testid="stFileUploader"] label p,
+        [data-testid="stFileUploader"] label span {{
+            color: #F1F5F9 !important;
+        }}
+
         [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] {{
             background-color: #373E57 !important;
             border: 1px dashed #6B74AA !important;
@@ -144,7 +177,9 @@ def _apply_executive_styles():
             color: #F1F5F9 !important;
         }}
 
-        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] * {{
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] span,
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] small,
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] div {{
             color: #F1F5F9 !important;
         }}
 
@@ -153,8 +188,9 @@ def _apply_executive_styles():
             color: #FFFFFF !important;
             border: 1px solid #8B94D4 !important;
             border-radius: 8px !important;
-            position: static !important;
-            transform: none !important;
+            position: relative !important;
+            overflow: visible !important;
+            white-space: nowrap !important;
         }}
 
         [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:hover {{
@@ -165,8 +201,7 @@ def _apply_executive_styles():
         /* 일반 버튼 및 상세 보기 버튼 스타일 */
         .stButton > button,
         .stButton > button[kind="secondary"],
-        .stButton > button[kind="primary"],
-        button[data-testid^="baseButton-"] {{
+        .stButton > button[kind="primary"] {{
             background-color: #434C6D !important;
             background: #434C6D !important;
             color: #FFFFFF !important;
@@ -177,8 +212,7 @@ def _apply_executive_styles():
 
         .stButton > button:hover,
         .stButton > button[kind="secondary"]:hover,
-        .stButton > button[kind="primary"]:hover,
-        button[data-testid^="baseButton-"]:hover {{
+        .stButton > button[kind="primary"]:hover {{
             background-color: #535E87 !important;
             background: #535E87 !important;
             color: #FFFFFF !important;
