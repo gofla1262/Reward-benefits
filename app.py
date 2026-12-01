@@ -103,10 +103,10 @@ def _apply_executive_styles():
             z-index: 999999 !important;
         }}
 
-        /* 사이드바 배경 및 내부 라벨/안내 박스/멀티셀렉트/태그 스타일 */
+        /* 사이드바 배경 및 내부 요소 (원래 스틸-슬레이트 톤) */
         [data-testid="stSidebar"] {{
-            background-color: #232738 !important;
-            border-right: 1px solid #4A5273 !important;
+            background-color: #25293A !important;
+            border-right: 1px solid #3D4561 !important;
         }}
 
         [data-testid="stSidebar"] label,
@@ -114,14 +114,15 @@ def _apply_executive_styles():
         [data-testid="stSidebar"] .stMarkdown p,
         [data-testid="stSidebar"] .stMarkdown h4,
         [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
-            color: #F1F5F9 !important;
+            color: #E2E8F0 !important;
         }}
 
+        /* 데이터 소스 안내 박스 */
         [data-testid="stSidebar"] [data-testid="stAlert"],
         [data-testid="stSidebar"] .stAlert {{
-            background-color: #323850 !important;
-            border: 1px solid #6B74AA !important;
-            color: #F8FAFC !important;
+            background-color: #2F4663 !important;
+            border: 1px solid #4A6A91 !important;
+            border-radius: 8px !important;
         }}
 
         [data-testid="stSidebar"] [data-testid="stAlert"] *,
@@ -131,61 +132,86 @@ def _apply_executive_styles():
             color: #F8FAFC !important;
         }}
 
+        /* 전체 필터 초기화 버튼 */
+        [data-testid="stSidebar"] .stButton > button {{
+            background-color: #464F70 !important;
+            background: #464F70 !important;
+            color: #F8FAFC !important;
+            border: 1px solid #636F99 !important;
+            border-radius: 8px !important;
+        }}
+
+        [data-testid="stSidebar"] .stButton > button:hover {{
+            background-color: #535E85 !important;
+            background: #535E85 !important;
+            color: #FFFFFF !important;
+        }}
+
+        /* 멀티셀렉트 입력창 및 태그 */
         [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-            background-color: #323850 !important;
-            border-color: #4A5273 !important;
+            background-color: #272C3E !important;
+            border-color: #3E4763 !important;
+            border-radius: 8px !important;
+            color: #F1F5F9 !important;
+        }}
+
+        [data-testid="stSidebar"] [data-baseweb="select"] input {{
             color: #F1F5F9 !important;
         }}
 
         [data-testid="stSidebar"] [data-baseweb="tag"] {{
-            background-color: #434C6D !important;
-            border: 1px solid #8B94D4 !important;
-            color: #FFFFFF !important;
+            background-color: #2F364D !important;
+            border: 1px solid #56638A !important;
+            border-radius: 6px !important;
+            color: #F8FAFC !important;
         }}
 
-        [data-testid="stSidebar"] [data-baseweb="tag"] span {{
-            color: #FFFFFF !important;
+        [data-testid="stSidebar"] [data-baseweb="tag"] span,
+        [data-testid="stSidebar"] [data-baseweb="tag"] svg {{
+            color: #F8FAFC !important;
+            fill: #F8FAFC !important;
         }}
 
         [data-testid="stSidebar"] input[type="checkbox"]:checked {{
-            accent-color: #6B74AA;
+            accent-color: #7AA6CC;
         }}
 
-        /* 탭(stTabs) 글씨 및 하단 인디케이터 색상 */
+        /* 탭(stTabs): 비활성은 밝은 흰색 계열, 활성 글씨·밑줄은 스틸 블루 */
         button[role="tab"],
         button[data-baseweb="tab"] {{
-            color: #B8C0DC !important;
-            font-weight: 600 !important;
+            color: #E2E8F0 !important;
+            font-weight: 500 !important;
         }}
 
         button[role="tab"] p,
         button[role="tab"] span,
         button[data-baseweb="tab"] p,
         button[data-baseweb="tab"] span {{
-            color: #B8C0DC !important;
+            color: #E2E8F0 !important;
         }}
 
         button[role="tab"][aria-selected="true"],
         button[data-baseweb="tab"][aria-selected="true"] {{
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
+            color: #7AA6CC !important;
+            font-weight: 600 !important;
         }}
 
         button[role="tab"][aria-selected="true"] p,
         button[role="tab"][aria-selected="true"] span,
         button[data-baseweb="tab"][aria-selected="true"] p,
         button[data-baseweb="tab"][aria-selected="true"] span {{
-            color: #FFFFFF !important;
+            color: #7AA6CC !important;
         }}
 
         div[data-testid="stTabHighlight"],
         div[data-baseweb="tab-highlight"] {{
-            background-color: #6B74AA !important;
-            height: 3px !important;
+            background-color: #7AA6CC !important;
+            height: 2px !important;
         }}
 
+        div[data-testid="stTabBorder"],
         div[data-baseweb="tab-border"] {{
-            background-color: #4A5273 !important;
+            background-color: #4A526D !important;
         }}
 
         /* 데이터 업로드(stFileUploader) 드롭존 및 버튼 */
