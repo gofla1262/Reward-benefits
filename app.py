@@ -108,7 +108,8 @@ def _apply_executive_styles():
         }}
 
         /* 사이드바 배경 및 내부 요소 */
-        .stApp [data-testid="stSidebar"] {{
+        .stApp [data-testid="stSidebar"],
+        section[data-testid="stSidebar"] {{
             background-color: #25293A !important;
             border-right: 1px solid #3D4561 !important;
         }}
@@ -153,6 +154,7 @@ def _apply_executive_styles():
         }}
 
         /* 멀티셀렉트 바깥 입력 박스(컨테이너는 깔끔하게 유지) */
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div:first-child,
         .stApp [data-testid="stSidebar"] [data-baseweb="select"] > div {{
             background-color: #2A3044 !important;
             border: 1px solid #3E4763 !important;
@@ -171,26 +173,33 @@ def _apply_executive_styles():
         }}
 
         /* 개별 태그([data-baseweb="tag"]) 블록 색상 강제 지정 */
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"],
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] * {{
-            color: #F8FAFC !important;
-        }}
-
+        section[data-testid="stSidebar"] [data-baseweb="tag"],
+        section[data-testid="stSidebar"] span[data-baseweb="tag"],
+        section[data-testid="stSidebar"] div[data-baseweb="tag"],
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] {{
             background-color: #3B4363 !important;
             background: #3B4363 !important;
+            background-image: none !important;
             border: 1px solid #5B6794 !important;
             border-radius: 6px !important;
+            color: #F8FAFC !important;
         }}
 
+        section[data-testid="stSidebar"] [data-baseweb="tag"] *,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] span,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] div,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > span,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > div,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span[title] {{
             background-color: transparent !important;
             background: transparent !important;
+            background-image: none !important;
             border: none !important;
+            color: #F8FAFC !important;
         }}
 
+        section[data-testid="stSidebar"] [data-baseweb="tag"] svg,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] path,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg {{
             color: #F8FAFC !important;
             fill: #F8FAFC !important;
@@ -201,8 +210,18 @@ def _apply_executive_styles():
         }}
 
         /* 탭 글씨 및 밑줄: 비활성 탭은 밝은 회색(#E2E8F0), 활성 탭은 스틸 블루(#7AA6CC) */
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"],
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"],
         .stApp [data-testid="stTabs"] button[role="tab"],
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"],
+        .stApp [data-testid="stTabs"] button[data-baseweb="tab"] {{
+            color: #E2E8F0 !important;
+            background-color: transparent !important;
+            font-weight: 500 !important;
+            opacity: 1 !important;
+        }}
+
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"] *,
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"] *,
         .stApp [data-testid="stTabs"] button[role="tab"] p,
         .stApp [data-testid="stTabs"] button[role="tab"] span,
         .stApp [data-testid="stTabs"] button[data-baseweb="tab"] p,
@@ -210,27 +229,33 @@ def _apply_executive_styles():
         .stApp [data-testid="stTabs"] button[role="tab"] div,
         .stApp [data-testid="stTabs"] button[data-baseweb="tab"] div {{
             color: #E2E8F0 !important;
-            font-weight: 500 !important;
+            opacity: 1 !important;
         }}
 
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"]:hover,
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"]:hover *,
         .stApp [data-testid="stTabs"] button[role="tab"]:hover,
         .stApp [data-testid="stTabs"] button[role="tab"]:hover p,
         .stApp [data-testid="stTabs"] button[role="tab"]:hover span {{
             color: #FFFFFF !important;
         }}
 
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"],
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"],
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"][aria-selected="true"] *,
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] *,
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
         .stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
         .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] span,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] p,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] span,
-        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] div,
-        .stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] div {{
+        .stApp [data-testid="stTabs"] button[role="tab"][aria-selected="true"] div {{
             color: #7AA6CC !important;
             font-weight: 600 !important;
+            opacity: 1 !important;
         }}
 
+        div[data-testid="stTabs"] [data-testid="stTabHighlight"],
+        div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
         .stApp [data-testid="stTabs"] div[data-testid="stTabHighlight"],
         .stApp [data-testid="stTabs"] div[data-baseweb="tab-highlight"] {{
             background-color: #7AA6CC !important;
@@ -238,6 +263,8 @@ def _apply_executive_styles():
             height: 2px !important;
         }}
 
+        div[data-testid="stTabs"] [data-testid="stTabBorder"],
+        div[data-testid="stTabs"] [data-baseweb="tab-border"],
         .stApp [data-testid="stTabs"] div[data-testid="stTabBorder"],
         .stApp [data-testid="stTabs"] div[data-baseweb="tab-border"] {{
             background-color: #4A526D !important;
@@ -573,6 +600,7 @@ def _apply_executive_styles():
         unsafe_allow_html=True,
     )
 
+
 def _style_plotly_fig(fig, height=380, margin=None):
     """인디고-슬레이트 차트 테마 및 Noto Sans KR 폰트를 Plotly 차트에 적용"""
     if margin is None:
@@ -632,7 +660,9 @@ def init_session_state(
 
     uploaded_events = st.session_state.get("upload_file")
     uploaded_fingerprint = (
-        uploaded_events.getvalue() if uploaded_events is not None else None
+        f"{uploaded_events.name}:{uploaded_events.size}"
+        if uploaded_events is not None
+        else None
     )
 
     if "last_upload_fingerprint" not in st.session_state:
@@ -2773,7 +2803,6 @@ def _render_card_drilldown_panel(selected_card, filtered_customers, filtered_eve
 def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_col="세그먼트"):
     """
     세그먼트 × offer_type(bogo, discount, informational)별 열람율(%)·전환율(%) 시각화.
-    비중 15% 이상은 막대 내부 밝은 글씨, 15% 미만은 막대 위 외부 라벨로 분기 처리.
     """
     st.markdown(f"#### {title_text}")
     st.caption(caption_text)
@@ -2814,10 +2843,6 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
         vw_col, cv_col = bar_palette.get(ot, ("#5E699E", "#4A5485"))
         prefix_lbl = OFFER_TYPE_PREFIX.get(ot, ot)
 
-        vw_text = [f"{v:.1f}%" for v in vw_vals]
-        vw_text_pos = ["inside" if v >= 15.0 else "outside" for v in vw_vals]
-        vw_text_colors = ["#FFFFFF" if v >= 15.0 else "#F1F5F9" for v in vw_vals]
-
         fig.add_trace(
             go.Bar(
                 name=f"{prefix_lbl} 열람율(%)",
@@ -2825,10 +2850,9 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
                 y=vw_vals,
                 marker=dict(color=vw_col, line=dict(width=0)),
                 opacity=0.78,
-                text=vw_text,
-                textposition=vw_text_pos,
-                insidetextanchor="middle",
-                textfont=dict(family=FONT_FAMILY_PLOTLY, color=vw_text_colors, size=10),
+                text=[f"{v:.1f}%" for v in vw_vals],
+                textposition="outside",
+                textfont=dict(family=FONT_FAMILY_PLOTLY, color="#F1F5F9", size=10),
                 customdata=seg_labels,
                 cliponaxis=False,
                 hovertemplate=(
@@ -2839,10 +2863,6 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
             )
         )
 
-        cv_text = [f"{v:.1f}%" for v in cv_vals]
-        cv_text_pos = ["inside" if v >= 15.0 else "outside" for v in cv_vals]
-        cv_text_colors = ["#FFFFFF" if v >= 15.0 else "#F1F5F9" for v in cv_vals]
-
         fig.add_trace(
             go.Bar(
                 name=f"{prefix_lbl} 전환율(%)",
@@ -2850,10 +2870,9 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
                 y=cv_vals,
                 marker=dict(color=cv_col, line=dict(width=0)),
                 opacity=0.96,
-                text=cv_text,
-                textposition=cv_text_pos,
-                insidetextanchor="middle",
-                textfont=dict(family=FONT_FAMILY_PLOTLY, color=cv_text_colors, size=10),
+                text=[f"{v:.1f}%" for v in cv_vals],
+                textposition="outside",
+                textfont=dict(family=FONT_FAMILY_PLOTLY, color="#F1F5F9", size=10),
                 customdata=list(zip(seg_labels, cv_names)),
                 cliponaxis=False,
                 hovertemplate=(
