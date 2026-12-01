@@ -147,7 +147,7 @@ def _apply_executive_styles():
             color: #FFFFFF !important;
         }}
 
-        /* 멀티셀렉트 입력창 및 태그 */
+        /* 멀티셀렉트 입력창 및 태그(내부 span/title 포함) */
         [data-testid="stSidebar"] [data-baseweb="select"] > div {{
             background-color: #272C3E !important;
             border-color: #3E4763 !important;
@@ -159,11 +159,17 @@ def _apply_executive_styles():
             color: #F1F5F9 !important;
         }}
 
-        [data-testid="stSidebar"] [data-baseweb="tag"] {{
+        [data-testid="stSidebar"] [data-baseweb="tag"],
+        [data-testid="stSidebar"] [data-baseweb="tag"] > span,
+        [data-testid="stSidebar"] [data-baseweb="tag"] span[title] {{
             background-color: #2F364D !important;
-            border: 1px solid #56638A !important;
+            background: #2F364D !important;
             border-radius: 6px !important;
             color: #F8FAFC !important;
+        }}
+
+        [data-testid="stSidebar"] [data-baseweb="tag"] {{
+            border: 1px solid #56638A !important;
         }}
 
         [data-testid="stSidebar"] [data-baseweb="tag"] span,
@@ -176,31 +182,25 @@ def _apply_executive_styles():
             accent-color: #7AA6CC;
         }}
 
-        /* 탭(stTabs): 비활성은 밝은 흰색 계열, 활성 글씨·밑줄은 스틸 블루 */
+        /* 탭 글씨 및 밑줄: 활성 탭(<p> 포함)은 스틸 블루, 비활성 탭은 밝은 회색 */
         button[role="tab"],
-        button[data-baseweb="tab"] {{
-            color: #E2E8F0 !important;
-            font-weight: 500 !important;
-        }}
-
+        button[data-baseweb="tab"],
         button[role="tab"] p,
         button[role="tab"] span,
         button[data-baseweb="tab"] p,
         button[data-baseweb="tab"] span {{
             color: #E2E8F0 !important;
+            font-weight: 500 !important;
         }}
 
         button[role="tab"][aria-selected="true"],
-        button[data-baseweb="tab"][aria-selected="true"] {{
-            color: #7AA6CC !important;
-            font-weight: 600 !important;
-        }}
-
+        button[data-baseweb="tab"][aria-selected="true"],
         button[role="tab"][aria-selected="true"] p,
         button[role="tab"][aria-selected="true"] span,
         button[data-baseweb="tab"][aria-selected="true"] p,
         button[data-baseweb="tab"][aria-selected="true"] span {{
             color: #7AA6CC !important;
+            font-weight: 600 !important;
         }}
 
         div[data-testid="stTabHighlight"],
