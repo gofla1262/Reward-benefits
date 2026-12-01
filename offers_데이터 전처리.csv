@@ -1,0 +1,11 @@
+offer_id,offer_type,difficulty,reward,duration,channels,duration_hours,ch_email,ch_mobile,ch_social,ch_web,channels_str,reward_ratio,daily_difficulty
+ae264e3637204a6fb9bb56bc8210ddfd,bogo,10,10,7,"['email', 'mobile', 'social']",168,1,1,1,0,email_mobile_social,1.0,1.4286
+4d5c57ea9a6940dd891ad53e9dbe8da0,bogo,10,10,5,"['web', 'email', 'mobile', 'social']",120,1,1,1,1,email_mobile_social_web,1.0,2.0
+3f207df678b143eea3cee63160fa8bed,informational,0,0,4,"['web', 'email', 'mobile']",96,1,1,0,1,email_mobile_web,,0.0
+9b98b8c7a33c4b65b9aebfe6a799e6d9,bogo,5,5,7,"['web', 'email', 'mobile']",168,1,1,0,1,email_mobile_web,1.0,0.7143
+0b1e1539f2cc45b7b9fa7c272da2e1d7,discount,20,5,10,"['web', 'email']",240,1,0,0,1,email_web,0.25,2.0
+2298d6c36e964ae4a3e7e9706d1fb8c2,discount,7,3,7,"['web', 'email', 'mobile', 'social']",168,1,1,1,1,email_mobile_social_web,0.4286,1.0
+fafdcd668e3743c1bb461111dcafc2a4,discount,10,2,10,"['web', 'email', 'mobile', 'social']",240,1,1,1,1,email_mobile_social_web,0.2,1.0
+5a8bc65990b245e5a138643cd4eb9837,informational,0,0,3,"['email', 'mobile', 'social']",72,1,1,1,0,email_mobile_social,,0.0
+f19421c1d4aa40978ebb69ca19b0e20d,bogo,5,5,5,"['web', 'email', 'mobile', 'social']",120,1,1,1,1,email_mobile_social_web,1.0,1.0
+2906b810c7d4411798c6938adc9daaa5,discount,10,2,7,"['web', 'email', 'mobile']",168,1,1,0,1,email_mobile_web,0.2,1.4286

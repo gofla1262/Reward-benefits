@@ -1,0 +1,7 @@
+[theme]
+base = "light"
+primaryColor = "#5B82A6"
+backgroundColor = "#2C384B"
+secondaryBackgroundColor = "#37465E"
+textColor = "#F1F5F9"
+font = "Noto Sans KR:https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"
