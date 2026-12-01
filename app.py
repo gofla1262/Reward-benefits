@@ -103,7 +103,7 @@ def _apply_executive_styles():
             z-index: 999999 !important;
         }}
 
-        /* 사이드바 배경 및 내부 요소 (원래 스틸-슬레이트 톤) */
+        /* 사이드바 배경 및 내부 요소 */
         .stApp [data-testid="stSidebar"] {{
             background-color: #25293A !important;
             border-right: 1px solid #3D4561 !important;
@@ -120,7 +120,7 @@ def _apply_executive_styles():
         /* 데이터 소스 안내 박스 */
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
         .stApp [data-testid="stSidebar"] .stAlert {{
-            background-color: #2F4663 !important;
+            background-color: #2C3A52 !important;
             border: 1px solid #4A6A91 !important;
             border-radius: 8px !important;
         }}
@@ -130,6 +130,7 @@ def _apply_executive_styles():
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] span,
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] div {{
             color: #F8FAFC !important;
+            background-color: transparent !important;
         }}
 
         /* 전체 필터 초기화 버튼 */
@@ -147,40 +148,42 @@ def _apply_executive_styles():
             color: #FFFFFF !important;
         }}
 
-        /* 멀티셀렉트 입력창 */
+        /* 멀티셀렉트 바깥 입력 박스(컨테이너는 깔끔하게 유지) */
         .stApp [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-            background-color: #272C3E !important;
-            border-color: #3E4763 !important;
+            background-color: #2A3044 !important;
+            border: 1px solid #3E4763 !important;
             border-radius: 8px !important;
             color: #F1F5F9 !important;
         }}
 
+        .stApp [data-testid="stSidebar"] [data-baseweb="select"] > div > div {{
+            background-color: transparent !important;
+            border: none !important;
+        }}
+
         .stApp [data-testid="stSidebar"] [data-baseweb="select"] input {{
             color: #F1F5F9 !important;
+            background-color: transparent !important;
         }}
 
-        /* 사이드바 멀티셀렉트 태그(rgb(197, 57, 72) 발생 요소) 스틸-슬레이트 톤 고정 */
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"],
-        .stApp [data-testid="stSidebar"] div[class*="eo2qvtu"],
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > div,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > span,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span[title],
-        .stApp [data-testid="stSidebar"] span[class*="eo2qvtu"] {{
-            background-color: #2F364D !important;
-            background: #2F364D !important;
-            color: #F8FAFC !important;
-            border-color: #56638A !important;
-        }}
-
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"],
-        .stApp [data-testid="stSidebar"] div[class*="eo2qvtu"] {{
-            border: 1px solid #56638A !important;
+        /* 개별 태그([data-baseweb="tag"])만 각각 독립된 블록으로 스타일 지정 */
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] {{
+            background-color: #3B4363 !important;
+            background: #3B4363 !important;
+            border: 1px solid #5B6794 !important;
             border-radius: 6px !important;
+            color: #F8FAFC !important;
         }}
 
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] [role="presentation"] {{
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > span,
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > div {{
+            background-color: transparent !important;
+            background: transparent !important;
+            border: none !important;
+            color: #F8FAFC !important;
+        }}
+
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg {{
             color: #F8FAFC !important;
             fill: #F8FAFC !important;
         }}
