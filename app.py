@@ -54,49 +54,58 @@ OFFER_TYPE_COLORS = {
 
 
 def _apply_executive_styles():
-    """인디고-슬레이트 베이스(#2B3044)·#6B74AA 포인트·상단바 숨김·균일 카드 스타일"""
+    """인디고-슬레이트 테마, 접고 펼칠 수 있는 사이드바 토글, 균일 카드 스타일 적용"""
     st.markdown(
         f"""
         <style>
         @import url('{FONT_URL}');
 
-        html, body, [class*="css"], .stApp, .stMarkdown, p, div, span, label, button, input, select, textarea {{
-            font-family: {FONT_FAMILY_CSS};
-            color: #F1F5F9;
-        }}
-
-        header[data-testid="stHeader"],
-        [data-testid="stToolbar"],
-        [data-testid="stDecoration"] {{
-            display: none !important;
-            height: 0 !important;
-        }}
-
         .stApp {{
             background-color: #2B3044;
+            color: #F1F5F9;
+            font-family: {FONT_FAMILY_CSS};
+        }}
+
+        .stApp p, .stApp div, .stApp span, .stApp label, .stApp li {{
+            font-family: {FONT_FAMILY_CSS};
+        }}
+
+        /* 헤더 배경은 투명화하되 사이드바 열기/닫기 버튼은 보이게 유지 */
+        header[data-testid="stHeader"] {{
+            background: transparent !important;
+            border-bottom: none !important;
+        }}
+
+        [data-testid="stDecoration"],
+        [data-testid="stToolbar"] {{
+            visibility: hidden;
+        }}
+
+        [data-testid="collapsedControl"],
+        [data-testid="stSidebarCollapseButton"],
+        button[kind="header"] {{
+            visibility: visible !important;
+            opacity: 1 !important;
+            color: #F1F5F9 !important;
+            background-color: #373E57 !important;
+            border: 1px solid #6B74AA !important;
+            border-radius: 8px !important;
+            z-index: 999999 !important;
         }}
 
         [data-testid="stSidebar"] {{
-            background-color: #232738;
-            border-right: 1px solid #4A5273;
+            background-color: #232738 !important;
+            border-right: 1px solid #4A5273 !important;
+        }}
+
+        [data-testid="stSidebar"] * {{
+            color: #F1F5F9;
         }}
 
         [data-testid="stSidebar"] .stAlert {{
-            background-color: #323850;
-            border: 1px solid #6B74AA;
-            color: #F8FAFC;
-        }}
-
-        [data-testid="stSidebar"] button {{
-            background-color: #353C56;
-            border: 1px solid #6B74AA;
-            color: #F8FAFC;
-        }}
-
-        [data-testid="stSidebar"] button:hover {{
-            background-color: #434C6D;
-            border-color: #8B94D4;
-            color: #FFFFFF;
+            background-color: #323850 !important;
+            border: 1px solid #6B74AA !important;
+            color: #F8FAFC !important;
         }}
 
         [data-testid="stSidebar"] [data-baseweb="tag"] {{
@@ -109,8 +118,31 @@ def _apply_executive_styles():
             accent-color: #6B74AA;
         }}
 
+        /* 일반 버튼 및 상세 보기 버튼 스타일 */
+        .stButton > button,
+        .stButton > button[kind="secondary"],
+        .stButton > button[kind="primary"],
+        button[data-testid^="baseButton-"] {{
+            background-color: #434C6D !important;
+            background: #434C6D !important;
+            color: #FFFFFF !important;
+            border: 1px solid #8B94D4 !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }}
+
+        .stButton > button:hover,
+        .stButton > button[kind="secondary"]:hover,
+        .stButton > button[kind="primary"]:hover,
+        button[data-testid^="baseButton-"]:hover {{
+            background-color: #535E87 !important;
+            background: #535E87 !important;
+            color: #FFFFFF !important;
+            border-color: #A6B0F0 !important;
+        }}
+
         .block-container {{
-            padding-top: 1.4rem;
+            padding-top: 2.2rem;
             padding-bottom: 2.5rem;
         }}
 
@@ -178,13 +210,11 @@ def _apply_executive_styles():
             text-overflow: ellipsis;
         }}
 
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"],
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] {{
+        .tab1-insight-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch;
         }}
 
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
             display: flex;
         }}
 
@@ -240,8 +270,6 @@ def _apply_executive_styles():
         }}
 
         .tab2-mix-row div[data-testid="stVerticalBlockBorderWrapper"] {{
-            width: 100%;
-            height: 100%;
             background-color: #373E57;
             border-color: #4A5273 !important;
             border-radius: 10px;
@@ -290,28 +318,27 @@ def _apply_executive_styles():
             align-items: stretch;
         }}
 
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex;
-        }}
-
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div {{
-            width: 100%;
-            display: flex;
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
+        .tab3-action-row [data-testid="stMarkdownContainer"] {{
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
         }}
 
         .tab3-action-card {{
             width: 100%;
-            height: 410px;
+            min-height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
             border-top: 3px solid #6B74AA;
             border-radius: 10px;
-            padding: 20px 22px;
+            padding: 18px 20px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            gap: 14px;
+            gap: 12px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
         }}
 
@@ -319,9 +346,9 @@ def _apply_executive_styles():
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            padding-bottom: 12px;
+            padding-bottom: 10px;
             border-bottom: 1px solid #4A5273;
-            min-height: 54px;
+            min-width: 0;
         }}
 
         .tab3-card-badge {{
@@ -329,42 +356,46 @@ def _apply_executive_styles():
             background-color: #2D3348;
             border: 1px solid #6B74AA;
             color: #FFFFFF;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             border-radius: 6px;
-            padding: 3px 9px;
-            line-height: 1.4;
+            padding: 3px 8px;
+            line-height: 1.35;
             margin-top: 2px;
         }}
 
         .tab3-card-title {{
-            font-size: 1.02rem;
+            flex: 1;
+            min-width: 0;
+            font-size: 0.98rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.42;
+            line-height: 1.4;
             margin: 0;
-            word-break: keep-all;
+            word-break: break-word;
         }}
 
         .tab3-card-body {{
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 9px;
+            justify-content: flex-start;
+            gap: 8px;
+            min-width: 0;
         }}
 
         .tab3-item-row {{
-            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
             display: block;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
-            padding: 9px 13px;
-            font-size: 0.88rem;
-            line-height: 1.5;
+            padding: 9px 12px;
+            font-size: 0.86rem;
+            line-height: 1.48;
             color: #F1F5F9;
-            word-break: keep-all;
+            word-break: break-word;
         }}
 
         .tab3-item-tag {{
@@ -2366,8 +2397,8 @@ def _build_2x2_mix_cards_data(
             "info_pct": c1_i,
             "inc_keys": ["$75k~$100k", "$100k 이상"],
             "age_keys": ["40대", "50대", "60대+"],
-            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (객단가 기반 차등·리워드 마진 방어)",
-            "channel_guide": f"채널·교차: {soc_str} · informational 교차 편성으로 무리한 보상 지급 축소",
+            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (객단가 차등·마진 방어)",
+            "channel_guide": f"채널·교차: {soc_str} · info 교차로 과잉 보상 축소",
             "basis_note": (
                 f"실제 지표 기준 discount 전환 {c1_rates['discount']:.1f}%·bogo 전환 {c1_rates['bogo']:.1f}%·"
                 f"info 후결제 {c1_rates['informational']:.1f}%"
@@ -2383,7 +2414,7 @@ def _build_2x2_mix_cards_data(
             "inc_keys": ["$50k~$75k"],
             "age_keys": ["30대", "40대"],
             "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (실속형 discount 주력)",
-            "channel_guide": f"채널·교차: {soc_str} · informational 리마인더 병행으로 전환 효율 최적화",
+            "channel_guide": f"채널·교차: {soc_str} · info 리마인더 병행 최적화",
             "basis_note": (
                 f"실제 지표 기준 discount 전환 {c2_rates['discount']:.1f}%·bogo 전환 {c2_rates['bogo']:.1f}%·"
                 f"info 후결제 {c2_rates['informational']:.1f}%"
@@ -2398,8 +2429,8 @@ def _build_2x2_mix_cards_data(
             "info_pct": c3_i,
             "inc_keys": ["$50k 미만"],
             "age_keys": ["10~20대"],
-            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (진입 허들 부담 완화 중심)",
-            "channel_guide": f"채널·교차: {soc_str} · 소셜·모바일 노출 강화 및 무보상 단독 편성 축소",
+            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (진입 허들 부담 완화)",
+            "channel_guide": f"채널·교차: {soc_str} · 모바일·소셜 노출 강화",
             "basis_note": (
                 f"실제 지표 기준 discount 전환 {c3_rates['discount']:.1f}%·bogo 전환 {c3_rates['bogo']:.1f}%·"
                 f"info 후결제 {c3_rates['informational']:.1f}%"
@@ -2414,8 +2445,8 @@ def _build_2x2_mix_cards_data(
             "info_pct": c4_i,
             "inc_keys": ["Unknown"],
             "age_keys": ["Unknown"],
-            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (저부담 조건·초기 반응 테스트 우선)",
-            "channel_guide": f"채널·교차: {soc_str} · 일반 고객군과 분리해 첫 반응·재방문 검증",
+            "hurdle_guide": f"허들·기간: {diff_str} · {dur_str} (저부담 초기 반응 검증)",
+            "channel_guide": f"채널·교차: {soc_str} · 일반군 분리 코호트 테스트",
             "basis_note": (
                 f"실제 지표 기준 discount 전환 {c4_rates['discount']:.1f}%·bogo 전환 {c4_rates['bogo']:.1f}%·"
                 f"info 후결제 {c4_rates['informational']:.1f}%"
@@ -2607,7 +2638,6 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
 
     x_indices = list(range(len(seg_labels)))
 
-    # 톤 다운된 차분한 컬러 팔레트 (BOGO 열람/전환, Discount 열람/전환, Informational 열람/전환)
     bar_palette = {
         "bogo": ("#5E699E", "#4A5485"),
         "discount": ("#4F7B78", "#3E6361"),
@@ -2676,7 +2706,6 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
             )
         )
 
-    # 6개 막대 그룹 내 BOGO 전환율 막대(2번째 막대, index=1) 중앙 오프셋에 꺾은선 정렬
     n_bars = 6
     bogo_cv_bar_idx = 1
     group_width = 0.8
@@ -3069,9 +3098,9 @@ def render_tab3_action_cards():
     ):
         st.markdown(
             """
-            - **허들·기간 대비 효율 역전 구간:** 허들이나 보상이 높다고 완료율·효율이 비례하지 않으므로 고비용·저효율 오퍼를 구분해 예산 낭비를 막습니다.
-            - **열람 후 미전환 방치 모수 분리:** 미열람(채널·도달 문제)과 열람 후 미전환(허들·기간·오퍼 매력도 문제)을 나눠 원인과 개선안을 다르게 잡습니다.
-            - **Unknown 세그먼트 해석 분리:** `Unknown`을 별도 코호트로 분리해 주력 세그먼트 전환율·비용률 지표 왜곡을 줄이고 실험 대상으로 활용합니다.
+- **허들·기간 대비 효율 역전 구간:** 허들이나 보상이 높다고 완료율·효율이 비례하지 않으므로 고비용·저효율 오퍼를 구분해 예산 낭비를 막습니다.
+- **열람 후 미전환 방치 모수 분리:** 미열람(채널·도달 문제)과 열람 후 미전환(허들·기간·오퍼 매력도 문제)을 나눠 원인과 개선안을 다르게 잡습니다.
+- **Unknown 세그먼트 해석 분리:** `Unknown`을 별도 코호트로 분리해 주력 세그먼트 전환율·비용률 지표 왜곡을 줄이고 실험 대상으로 활용합니다.
             """
         )
 
@@ -3097,7 +3126,11 @@ def render_tab4_data_upload():
 
 
 if __name__ == "__main__":
-    st.set_page_config(page_title="리워드 혜택 의사결정 대시보드", layout="wide")
+    st.set_page_config(
+        page_title="리워드 혜택 의사결정 대시보드",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
     _apply_executive_styles()
     sidebar_res = render_sidebar()
 
