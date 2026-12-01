@@ -54,7 +54,7 @@ OFFER_TYPE_COLORS = {
 
 
 def _apply_executive_styles():
-    """인디고-슬레이트 테마, 접고 펼칠 수 있는 사이드바 토글, 균일 카드 스타일 적용"""
+    """인디고-슬레이트 테마, 접고 펼칠 수 있는 사이드바 토글, 탭/업로더/균일 카드 스타일 적용"""
     st.markdown(
         f"""
         <style>
@@ -83,10 +83,12 @@ def _apply_executive_styles():
 
         [data-testid="collapsedControl"],
         [data-testid="stSidebarCollapseButton"],
+        button[data-testid="stBaseButton-headerNoPadding"],
         button[kind="header"] {{
+            display: flex !important;
             visibility: visible !important;
             opacity: 1 !important;
-            color: #F1F5F9 !important;
+            color: #FFFFFF !important;
             background-color: #373E57 !important;
             border: 1px solid #6B74AA !important;
             border-radius: 8px !important;
@@ -116,6 +118,48 @@ def _apply_executive_styles():
 
         [data-testid="stSidebar"] input[type="checkbox"]:checked {{
             accent-color: #6B74AA;
+        }}
+
+        /* 탭(stTabs) 색상 및 활성 밑줄 */
+        button[data-baseweb="tab"] {{
+            color: #C4CAE0 !important;
+            font-weight: 600 !important;
+        }}
+
+        button[data-baseweb="tab"][aria-selected="true"] {{
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }}
+
+        div[data-testid="stTabHighlight"] {{
+            background-color: #6B74AA !important;
+            height: 3px !important;
+        }}
+
+        /* 데이터 업로드(stFileUploader) 드롭존 및 버튼 */
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] {{
+            background-color: #373E57 !important;
+            border: 1px dashed #6B74AA !important;
+            border-radius: 10px !important;
+            color: #F1F5F9 !important;
+        }}
+
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] * {{
+            color: #F1F5F9 !important;
+        }}
+
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button {{
+            background-color: #434C6D !important;
+            color: #FFFFFF !important;
+            border: 1px solid #8B94D4 !important;
+            border-radius: 8px !important;
+            position: static !important;
+            transform: none !important;
+        }}
+
+        [data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:hover {{
+            background-color: #535E87 !important;
+            border-color: #A6B0F0 !important;
         }}
 
         /* 일반 버튼 및 상세 보기 버튼 스타일 */
