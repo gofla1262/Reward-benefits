@@ -159,23 +159,28 @@ def _apply_executive_styles():
             color: #F1F5F9 !important;
         }}
 
-        /* 멀티셀렉트 태그(rgb(197, 57, 72) 발생 요소) 스틸-슬레이트 톤 고정 */
+        /* 사이드바 멀티셀렉트 태그(rgb(197, 57, 72) 발생 요소) 스틸-슬레이트 톤 고정 */
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"],
+        .stApp [data-testid="stSidebar"] div[class*="eo2qvtu"],
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > div,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] > span,
         .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span,
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] div {{
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] span[title],
+        .stApp [data-testid="stSidebar"] span[class*="eo2qvtu"] {{
             background-color: #2F364D !important;
             background: #2F364D !important;
             color: #F8FAFC !important;
             border-color: #56638A !important;
         }}
 
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] {{
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"],
+        .stApp [data-testid="stSidebar"] div[class*="eo2qvtu"] {{
             border: 1px solid #56638A !important;
             border-radius: 6px !important;
         }}
 
-        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg {{
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] svg,
+        .stApp [data-testid="stSidebar"] [data-baseweb="tag"] [role="presentation"] {{
             color: #F8FAFC !important;
             fill: #F8FAFC !important;
         }}
@@ -544,7 +549,6 @@ def _apply_executive_styles():
         """,
         unsafe_allow_html=True,
     )
-
 
 def _style_plotly_fig(fig, height=380, margin=None):
     """인디고-슬레이트 차트 테마 및 Noto Sans KR 폰트를 Plotly 차트에 적용"""
