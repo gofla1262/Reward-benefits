@@ -516,27 +516,17 @@ def _apply_executive_styles():
             align-items: stretch;
         }}
 
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }}
-
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
         .tab3-action-row [data-testid="stMarkdownContainer"] {{
-            flex: 1;
-            display: flex;
-            flex-direction: column;
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
         }}
 
         .tab3-action-card {{
-            flex: 1;
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -551,9 +541,8 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
-            min-height: 3.1rem;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             padding-bottom: 10px;
             border-bottom: 1px solid #4A5273;
@@ -570,7 +559,7 @@ def _apply_executive_styles():
             border-radius: 6px;
             padding: 3px 8px;
             line-height: 1.35;
-            margin-top: 0;
+            margin-top: 2px;
         }}
 
         .tab3-card-title {{
@@ -579,7 +568,7 @@ def _apply_executive_styles():
             font-size: 0.98rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.35;
+            line-height: 1.4;
             margin: 0;
             word-break: break-word;
         }}
@@ -588,18 +577,15 @@ def _apply_executive_styles():
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 8px;
             min-width: 0;
         }}
 
         .tab3-item-row {{
-            flex: 1;
             width: 100%;
             box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            display: block;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
