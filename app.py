@@ -526,7 +526,7 @@ def _apply_executive_styles():
 
         .tab3-action-card {{
             width: 100%;
-            min-height: 100%;
+            height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -541,8 +541,9 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
+            min-height: 3.1rem;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
             padding-bottom: 10px;
             border-bottom: 1px solid #4A5273;
@@ -577,15 +578,18 @@ def _apply_executive_styles():
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
             gap: 8px;
             min-width: 0;
         }}
 
         .tab3-item-row {{
+            flex: 1;
             width: 100%;
             box-sizing: border-box;
-            display: block;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
