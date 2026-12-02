@@ -88,23 +88,26 @@ def _apply_executive_styles():
             border-bottom: none !important;
         }}
 
-        [data-testid="stDecoration"],
-        [data-testid="stToolbar"] {{
-            visibility: hidden;
+        [data-testid="stDecoration"] {{
+            display: none !important;
         }}
 
         [data-testid="collapsedControl"],
-        [data-testid="stSidebarCollapseButton"] {{
+        [data-testid="stSidebarCollapsedControl"],
+        [data-testid="stSidebarCollapseButton"],
+        button[aria-label*="sidebar" i],
+        button[title*="sidebar" i] {{
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
             visibility: visible !important;
             opacity: 1 !important;
+            pointer-events: auto !important;
             color: #FFFFFF !important;
             background-color: #373E57 !important;
             border: 1px solid #6B74AA !important;
             border-radius: 8px !important;
-            z-index: 999999 !important;
+            z-index: 1000000 !important;
         }}
 
         /* 사이드바 배경 및 내부 요소 (남색 계열 통일) */
@@ -998,9 +1001,9 @@ def _prepare_joined_events(filtered_events, filtered_offers):
 def _compute_genuine_conversion_rate(filtered_events, filtered_offers):
     """
     오퍼 열람(offer viewed) 후 유효기간(duration_hours) 내 완료/결제 진성 전환율 계산.
-    - bogo / discount: 열람 시점 이후 duration_hours 이내 offer completed 발생 열람 건수
-    - informational: 열람 시점 이후 duration_hours 이내 transaction 발생 열람 건수
-    - 분모: 필터링된 이벤트의 offer viewed 건수
+- bogo / discount: 열람 시점 이후 duration_hours 이내 offer completed 발생 열람 건수
+- informational: 열람 시점 이후 duration_hours 이내 transaction 발생 열람 건수
+- 분모: 필터링된 이벤트의 offer viewed 건수
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if len(ev) == 0:
