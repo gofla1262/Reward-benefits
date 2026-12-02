@@ -2165,21 +2165,21 @@ def render_tab1_insights(filtered_events, filtered_offers):
             ["_amt", "_rate", "오퍼 구분"], ascending=[False, False, True]
         ).iloc[0]
         info_primary = f"구매 전환율 {top_info_rate['_rate']:.1f}%"
-        info_secondary = f"평균 결제 \\${top_info_amt['_amt']:.2f}"
+        info_secondary = f"평균 결제 ${top_info_amt['_amt']:.2f}"
         info_desc = (
             f"전환 최고 <b>{top_info_rate['오퍼 구분']}</b> ({top_info_rate['_rate']:.1f}%)<br>"
-            f"결제 최고 <b>{top_info_amt['오퍼 구분']}</b> (\\${top_info_amt['_amt']:.2f})"
+            f"결제 최고 <b>{top_info_amt['오퍼 구분']}</b> (${top_info_amt['_amt']:.2f})"
         )
     elif len(info_valid) == 1:
         only_info = info_valid.iloc[0]
         r_val = float(pd.to_numeric(only_info["구매 전환율(%)"], errors="coerce") or 0.0)
         a_val = float(pd.to_numeric(only_info["평균 결제 금액($)"], errors="coerce") or 0.0)
         info_primary = f"구매 전환율 {r_val:.1f}%"
-        info_secondary = f"평균 결제 \\${a_val:.2f}"
+        info_secondary = f"평균 결제 ${a_val:.2f}"
         info_desc = f"<b>{only_info['오퍼 구분']}</b> 유효기간 내 열람 후 결제 지표"
     else:
         info_primary = "0.0%"
-        info_secondary = "평균 결제 \\$0.00"
+        info_secondary = "평균 결제 $0.00"
         info_desc = "선택된 필터 조건에서 <b>informational</b> 열람 결제 데이터 없음"
 
     st.markdown('<div class="tab1-insight-row">', unsafe_allow_html=True)
@@ -2431,7 +2431,7 @@ def _build_2x2_mix_cards_data(
         if "difficulty" in offers_safe.columns:
             diffs = pd.to_numeric(offers_safe["difficulty"], errors="coerce").dropna()
             if len(diffs) > 0:
-                diff_str = f"\\${diffs.min():.0f}~\\${diffs.max():.0f}"
+                diff_str = f"${diffs.min():.0f}~${diffs.max():.0f}"
         if "duration" in offers_safe.columns:
             durs = pd.to_numeric(offers_safe["duration"], errors="coerce").dropna()
             if len(durs) > 0:
@@ -2504,7 +2504,7 @@ def _build_2x2_mix_cards_data(
         {
             "card_id": "high_senior",
             "title": "고소득·중장년층",
-            "subtitle": "\\$75k~\\$100k · \\$100k 이상 / 40~60대+",
+            "subtitle": "$75k~$100k · $100k 이상 / 40~60대+",
             "bogo_pct": c1_b,
             "discount_pct": c1_d,
             "info_pct": c1_i,
@@ -2520,7 +2520,7 @@ def _build_2x2_mix_cards_data(
         {
             "card_id": "mid_core",
             "title": "중산층·핵심전환층",
-            "subtitle": "\\$50k~\\$75k / 30~40대 주력",
+            "subtitle": "$50k~$75k / 30~40대 주력",
             "bogo_pct": c2_b,
             "discount_pct": c2_d,
             "info_pct": c2_i,
@@ -2536,7 +2536,7 @@ def _build_2x2_mix_cards_data(
         {
             "card_id": "low_youth",
             "title": "저소득·청년층",
-            "subtitle": "\\$50k 미만 / 10~20대 중심",
+            "subtitle": "$50k 미만 / 10~20대 중심",
             "bogo_pct": c3_b,
             "discount_pct": c3_d,
             "info_pct": c3_i,
@@ -3107,7 +3107,7 @@ def render_tab3_action_cards():
             "items": [
                 (
                     "[권장 스펙]",
-                    "달성 허들 \\$7~\\$10 · 보상 \\$2~\\$3 할인 · 유효기간 7~10일 · email+mobile+social+web 전 채널",
+                    "달성 허들 $7~$10 · 보상 $2~$3 할인 · 유효기간 7~10일 · email+mobile+social+web 전 채널",
                 ),
                 (
                     "[설계 근거]",
@@ -3125,7 +3125,7 @@ def render_tab3_action_cards():
             "items": [
                 (
                     "[권장 스펙]",
-                    "달성 허들 \\$15(기존 \\$10에서 상향) · 보상 1+1(\\$5~\\$7 상당) · 유효기간 5~7일 · 고소득(\\$75k+)·중장년층 타깃",
+                    "달성 허들 $15(기존 $10에서 상향) · 보상 1+1($5~$7 상당) · 유효기간 5~7일 · 고소득($75k+)·중장년층 타깃",
                 ),
                 (
                     "[설계 근거]",
@@ -3143,7 +3143,7 @@ def render_tab3_action_cards():
             "items": [
                 (
                     "[권장 스펙]",
-                    "보상 \\$0(신메뉴·시즌 소구) · 유효기간 4일(96시간) · mobile+social 중심 · 보상형 캠페인 선행/교차 발송",
+                    "보상 $0(신메뉴·시즌 소구) · 유효기간 4일(96시간) · mobile+social 중심 · 보상형 캠페인 선행/교차 발송",
                 ),
                 (
                     "[설계 근거]",
@@ -3161,7 +3161,7 @@ def render_tab3_action_cards():
             "items": [
                 (
                     "[권장 스펙]",
-                    "달성 허들 \\$5 · 보상 \\$2 할인 · 유효기간 5일 · mobile+email · Unknown(데이터 미수집/저관여군) 전용 코호트",
+                    "달성 허들 $5 · 보상 $2 할인 · 유효기간 5일 · mobile+email · Unknown(데이터 미수집/저관여군) 전용 코호트",
                 ),
                 (
                     "[설계 근거]",
