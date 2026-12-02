@@ -479,6 +479,15 @@ def _apply_executive_styles():
             margin-bottom: 0.15rem !important;
         }}
 
+        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 {{
+            margin-bottom: 0px !important;
+        }}
+
+        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 + [data-testid="stCaptionContainer"],
+        .tab2-mix-row [data-testid="stMarkdownContainer"]:has(h3) + [data-testid="stCaptionContainer"] {{
+            margin-top: -0.3rem !important;
+        }}
+
         .tab2-mix-row [data-testid="stCaptionContainer"] {{
             margin-top: 0.05rem !important;
             margin-bottom: 0.1rem !important;
@@ -497,13 +506,15 @@ def _apply_executive_styles():
 
         .tab2-mix-row [data-testid="stMarkdownContainer"] ul,
         .tab2-mix-row [data-testid="stMarkdownContainer"] li {{
-            margin: 0.1rem 0 !important;
-            line-height: 1.35 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.28 !important;
         }}
 
         .tab2-mix-row [data-testid="stMarkdownContainer"] ul {{
             padding-left: 1.15rem !important;
-            margin-bottom: 0.15rem !important;
+            margin-top: 0px !important;
+            margin-bottom: 0.05rem !important;
         }}
 
         .tab2-mix-row .stButton {{
