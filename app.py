@@ -1573,7 +1573,7 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     )
 
     max_r = max(rates) if rates else 0.0
-    fig = _style_plotly_fig(fig, height=370, margin=dict(l=12, r=20, t=28, b=28))
+    fig = _style_plotly_fig(fig, height=370, margin=dict(l=16, r=20, t=28, b=28))
     fig.update_layout(
         showlegend=False,
         xaxis=dict(
@@ -1993,7 +1993,7 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     max_val = max(vw_rates + cv_rates) if (vw_rates or cv_rates) else 0.0
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=12, r=20, t=34, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=16, r=20, t=34, b=28))
     fig.update_layout(
         barmode="group",
         xaxis=dict(
