@@ -1991,7 +1991,7 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     """
     좌상단: offer_type 그룹별 · offer_id별 열람율 · 진성 완료율 가로 막대 그래프 + 접이식 상세 안내
     """
-    st.subheader("offer_id별 열람율 · 진성 완료율")
+    st.subheader("열람율 · 진성 완료율")
     st.caption("열람율(%) = 열람 ÷ 발송 | 진성 완료율(%) = 유효기간 내 전환 열람 ÷ 열람")
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
@@ -2084,7 +2084,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     """
     우상단: 개별 offer_id별 보상 비용·효율 버블 차트 + 접이식 비용 상세표
     """
-    st.subheader("offer_id별 비용·효율 버블 차트")
+    st.subheader("비용·효율 버블 차트")
     st.caption("X축: 달성 허들($) | Y축: 진성 완료율(%) | 크기: 총 지급 리워드($)")
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
@@ -3320,10 +3320,6 @@ if __name__ == "__main__":
     sidebar_res = render_sidebar()
 
     st.title("리워드 혜택 의사결정 대시보드")
-    st.markdown(
-        '<div class="exec-header-sub">경영진 보고용 요약 · 오퍼 효율, 채널·세그먼트 반응 및 실행 액션</div>',
-        unsafe_allow_html=True,
-    )
     render_kpi_cards(
         sidebar_res["filtered_customers"],
         sidebar_res["filtered_events"],
@@ -3347,12 +3343,6 @@ if __name__ == "__main__":
             render_reward_cost_bubble_chart(
                 sidebar_res["filtered_events"],
                 sidebar_res["filtered_offers"],
-            )
-
-        _, center_col, _ = st.columns([1, 4, 1])
-        with center_col:
-            st.caption(
-                "※ informational 오퍼는 리워드 지급 및 완료 이벤트가 없으므로 좌상단 그래프에서 0으로 표기되며, 별도 차트 및 상세표에서 확인하세요."
             )
 
         st.divider()
