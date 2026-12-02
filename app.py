@@ -72,7 +72,7 @@ def _apply_executive_styles():
 
         /* 아이콘 span은 Material 폰트를 유지해 글자(keyboard_double_arrow_right 등) 노출 방지 */
         .stApp p, .stApp label, .stApp li,
-        .stApp button:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]) {{
+        .stApp button:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]) {{
             font-family: {FONT_FAMILY_CSS};
         }}
 
@@ -107,7 +107,19 @@ def _apply_executive_styles():
             background-color: #373E57 !important;
             border: 1px solid #6B74AA !important;
             border-radius: 8px !important;
+            box-shadow: none !important;
             z-index: 1000000 !important;
+        }}
+
+        [data-testid="collapsedControl"] > *,
+        [data-testid="stSidebarCollapsedControl"] > *,
+        [data-testid="stSidebarCollapseButton"] > *,
+        button[aria-label*="sidebar" i] > *,
+        button[title*="sidebar" i] > * {{
+            border: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
         }}
 
         /* 사이드바 배경 및 내부 요소 (남색 계열 통일) */
@@ -268,9 +280,9 @@ def _apply_executive_styles():
         }}
 
         /* 일반 버튼 및 상세 보기 버튼 스타일 */
-        .stButton > button,
-        .stButton > button[kind="secondary"],
-        .stButton > button[kind="primary"] {{
+        .stButton > button:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]),
+        .stButton > button[kind="secondary"]:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]),
+        .stButton > button[kind="primary"]:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]) {{
             background-color: #434C6D !important;
             background: #434C6D !important;
             color: #FFFFFF !important;
@@ -279,9 +291,9 @@ def _apply_executive_styles():
             font-weight: 600 !important;
         }}
 
-        .stButton > button:hover,
-        .stButton > button[kind="secondary"]:hover,
-        .stButton > button[kind="primary"]:hover {{
+        .stButton > button:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]):hover,
+        .stButton > button[kind="secondary"]:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]):hover,
+        .stButton > button[kind="primary"]:not([data-testid="stSidebarCollapseButton"]):not([data-testid="collapsedControl"]):not([data-testid="stSidebarCollapsedControl"]):hover {{
             background-color: #535E87 !important;
             background: #535E87 !important;
             color: #FFFFFF !important;
