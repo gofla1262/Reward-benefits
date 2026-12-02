@@ -469,6 +469,47 @@ def _apply_executive_styles():
             border-radius: 10px;
         }}
 
+        .tab2-mix-row [data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerticalBlock"] {{
+            gap: 0.25rem !important;
+        }}
+
+        .tab2-mix-row [data-testid="stMarkdownContainer"] p,
+        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 {{
+            margin-top: 0.15rem !important;
+            margin-bottom: 0.15rem !important;
+        }}
+
+        .tab2-mix-row [data-testid="stCaptionContainer"] {{
+            margin-top: 0.05rem !important;
+            margin-bottom: 0.1rem !important;
+        }}
+
+        .tab2-mix-row [data-testid="stCaptionContainer"] p {{
+            margin-top: 0.05rem !important;
+            margin-bottom: 0.1rem !important;
+            line-height: 1.32 !important;
+        }}
+
+        .tab2-mix-row [data-testid="stPlotlyChart"] {{
+            margin-top: 0.05rem !important;
+            margin-bottom: 0.05rem !important;
+        }}
+
+        .tab2-mix-row [data-testid="stMarkdownContainer"] ul,
+        .tab2-mix-row [data-testid="stMarkdownContainer"] li {{
+            margin: 0.1rem 0 !important;
+            line-height: 1.35 !important;
+        }}
+
+        .tab2-mix-row [data-testid="stMarkdownContainer"] ul {{
+            padding-left: 1.15rem !important;
+            margin-bottom: 0.15rem !important;
+        }}
+
+        .tab2-mix-row .stButton {{
+            margin-top: 0.2rem !important;
+        }}
+
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch;
         }}
@@ -2606,14 +2647,14 @@ def _render_card_mix_horizontal_bar(card):
             fig.add_annotation(
                 x=cum_x + (pct_val / 2.0),
                 y="추천 믹스",
-                yshift=24,
+                yshift=20,
                 text=label_txt,
                 showarrow=False,
                 font=dict(family=FONT_FAMILY_PLOTLY, color="#F1F5F9", size=10),
             )
         cum_x += pct_val
 
-    fig = _style_plotly_fig(fig, height=92, margin=dict(l=4, r=4, t=22, b=4))
+    fig = _style_plotly_fig(fig, height=74, margin=dict(l=4, r=4, t=12, b=2))
     fig.update_layout(
         barmode="stack",
         paper_bgcolor="rgba(0,0,0,0)",
