@@ -469,6 +469,33 @@ def _apply_executive_styles():
             border-radius: 10px;
         }}
 
+        .tab1-grid-row > div[data-testid="stHorizontalBlock"] {{
+            align-items: stretch;
+        }}
+
+        .tab1-grid-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+            display: flex;
+        }}
+
+        .tab1-grid-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div {{
+            width: 100%;
+        }}
+
+        .tab1-grid-card {{
+            width: 100%;
+            height: 468px;
+            box-sizing: border-box;
+            background-color: #373E57;
+            border: 1px solid #4A5273;
+            border-radius: 10px;
+            padding: 14px 16px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+        }}
+
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch;
         }}
@@ -481,22 +508,23 @@ def _apply_executive_styles():
         }}
 
         .tab1-chart-head {{
-            min-height: 4.5rem;
+            min-height: 3.6rem;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            margin-bottom: 0.35rem;
         }}
 
         .tab1-chart-head h3 {{
-            margin: 0 0 0.25rem 0;
+            margin: 0 0 0.2rem 0;
             padding: 0;
-            line-height: 1.3;
+            line-height: 1.25;
         }}
 
         .tab1-chart-head [data-testid="stCaptionContainer"] {{
             margin: 0;
             padding: 0;
-            line-height: 1.35;
+            line-height: 1.3;
         }}
 
         .tab1-compact-gap {{
@@ -617,7 +645,7 @@ def _apply_executive_styles():
 def _style_plotly_fig(fig, height=380, margin=None):
     """인디고-슬레이트 차트 테마 및 Noto Sans KR 폰트를 Plotly 차트에 적용"""
     if margin is None:
-        margin = dict(l=20, r=20, t=38, b=28)
+        margin = dict(l=12, r=12, t=28, b=24)
     fig.update_layout(
         height=height,
         margin=margin,
@@ -627,7 +655,7 @@ def _style_plotly_fig(fig, height=380, margin=None):
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.02,
+            y=1.01,
             xanchor="left",
             x=0,
             font=dict(family=FONT_FAMILY_PLOTLY, size=11, color="#F1F5F9"),
@@ -1528,6 +1556,7 @@ def _compute_channel_sent_conversion_rates(filtered_events, filtered_offers):
 
 def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     """채널 조합(channels_str)별 합계 기준 발송 대비 완료율 가로 막대 차트"""
+    st.markdown('<div class="tab1-grid-card">', unsafe_allow_html=True)
     st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("채널 조합별 합계 기준 발송 대비 완료율")
     st.caption("기준: (진성완료 합계 ÷ 발송 합계) × 100 · BOGO·Discount 완료 대상 집계")
@@ -1538,6 +1567,7 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     )
     if df_ch.empty or df_offers_rate.empty:
         st.info("선택된 필터 조건에 해당하는 리워드 완료 대상(BOGO·Discount) 채널 조합 데이터가 없습니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     total_rec = int(df_offers_rate["발송(received)"].sum())
@@ -1545,6 +1575,7 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     total_conv = int(df_offers_rate["진성완료"].sum())
     if total_rec == 0 and total_vw == 0 and total_conv == 0:
         st.info("선택된 필터 조건에서 리워드 완료 대상 오퍼 발송 및 열람 모수가 0건입니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     ordered_ch = df_ch.iloc[::-1]
@@ -1573,12 +1604,12 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     )
 
     max_r = max(rates) if rates else 0.0
-    fig = _style_plotly_fig(fig, height=370, margin=dict(l=20, r=56, t=34, b=32))
+    fig = _style_plotly_fig(fig, height=380, margin=dict(l=8, r=36, t=22, b=24))
     fig.update_layout(
         showlegend=False,
         xaxis=dict(
             title="발송 대비 진성 완료율(%)",
-            range=[0, max(35.0, max_r * 1.25)] if max_r > 0 else [0, 35.0],
+            range=[0, max(24.0, max_r * 1.15)] if max_r > 0 else [0, 24.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
@@ -1587,6 +1618,7 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def _compute_informational_purchase_metrics(filtered_events, filtered_offers):
@@ -1746,6 +1778,7 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
     informational 오퍼(2종) 열람 후 유효기간(4일=96시간, 3일=72시간) 내
     구매 전환율(%) 막대 + 평균 결제 금액($) 꺾은선 및 금액 주석 단일 Plotly 콤보 차트
     """
+    st.markdown('<div class="tab1-grid-card">', unsafe_allow_html=True)
     st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("informational 오퍼 기간 내 구매 전환·평균 결제")
     st.caption("좌축: 열람 후 구매 전환율(%) | 우축: 기간 내 평균 결제 금액($)")
@@ -1756,11 +1789,13 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
     )
     if df_info.empty:
         st.info("선택된 필터 조건에 해당하는 informational 오퍼 데이터가 없습니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     total_vw = int(pd.to_numeric(df_info["열람(viewed)"], errors="coerce").fillna(0).sum())
     if total_vw == 0:
         st.info("선택된 필터 조건에서 informational 오퍼 열람(offer viewed) 모수가 0건입니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     x_labels = df_info["오퍼 구분"].astype(str).tolist()
@@ -1820,7 +1855,7 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
         )
     )
 
-    fig = _style_plotly_fig(fig, height=370, margin=dict(l=20, r=20, t=34, b=32))
+    fig = _style_plotly_fig(fig, height=380, margin=dict(l=14, r=14, t=28, b=24))
     fig.update_layout(
         xaxis=dict(title="informational 오퍼 구분", showgrid=False),
         yaxis=dict(
@@ -1841,6 +1876,7 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
@@ -1937,12 +1973,16 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     """
     좌상단: offer_type 그룹별 · offer_id별 열람율 · 진성 완료율 가로 막대 그래프
     """
+    st.markdown('<div class="tab1-grid-card">', unsafe_allow_html=True)
+    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("열람율 · 진성 완료율")
     st.caption("열람율(%) = 열람 ÷ 발송 | 진성 완료율(%) = 유효기간 내 전환 열람 ÷ 열람")
+    st.markdown("</div>", unsafe_allow_html=True)
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
         st.info("선택된 필터 조건에 해당하는 offer_id 이벤트가 없습니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     ordered_df = df_id.iloc[::-1]
@@ -1993,12 +2033,12 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     max_val = max(vw_rates + cv_rates) if (vw_rates or cv_rates) else 0.0
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=16, r=52, t=38, b=28))
+    fig = _style_plotly_fig(fig, height=380, margin=dict(l=8, r=32, t=28, b=24))
     fig.update_layout(
         barmode="group",
         xaxis=dict(
             title="비율(%)",
-            range=[0, max(105.0, max_val * 1.15)] if max_val > 0 else [0, 105.0],
+            range=[0, max(100.0, max_val * 1.06)] if max_val > 0 else [0, 100.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
@@ -2007,18 +2047,23 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     """
     우상단: 개별 offer_id별 보상 비용·효율 버블 차트
     """
+    st.markdown('<div class="tab1-grid-card">', unsafe_allow_html=True)
+    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("비용·효율 버블 차트")
     st.caption("X축: 달성 허들($)  |  Y축: 진성 완료율(%)  |  크기: 총 지급 리워드($)")
+    st.markdown("</div>", unsafe_allow_html=True)
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
         st.info("선택된 필터 조건에 해당하는 보상 비용 데이터가 없습니다.")
+        st.markdown("</div>", unsafe_allow_html=True)
         return
 
     fig = go.Figure()
@@ -2067,7 +2112,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     max_diff = pd.to_numeric(df_id["difficulty"], errors="coerce").fillna(0.0).max()
     max_cv = pd.to_numeric(df_id["진성완료율(%)"], errors="coerce").fillna(0.0).max()
 
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=20, r=24, t=38, b=28))
+    fig = _style_plotly_fig(fig, height=380, margin=dict(l=14, r=14, t=28, b=24))
     fig.update_layout(
         xaxis=dict(
             title="달성 허들($)",
@@ -2086,6 +2131,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def render_tab1_insights(filtered_events, filtered_offers):
@@ -3250,6 +3296,7 @@ if __name__ == "__main__":
     )
 
     with tab1:
+        st.markdown('<div class="tab1-grid-row">', unsafe_allow_html=True)
         top_left, top_right = st.columns([1.25, 1.0], gap="large")
         with top_left:
             render_offer_id_rate_chart(
@@ -3261,9 +3308,10 @@ if __name__ == "__main__":
                 sidebar_res["filtered_events"],
                 sidebar_res["filtered_offers"],
             )
+        st.markdown("</div>", unsafe_allow_html=True)
 
         st.markdown('<div class="tab1-compact-gap"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="tab1-bottom-row">', unsafe_allow_html=True)
+        st.markdown('<div class="tab1-grid-row tab1-bottom-row">', unsafe_allow_html=True)
         bottom_left, bottom_right = st.columns([1.0, 1.0], gap="large")
         with bottom_left:
             render_channel_avg_rate_chart(
