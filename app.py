@@ -92,11 +92,7 @@ def _apply_executive_styles():
             display: none !important;
         }}
 
-        [data-testid="collapsedControl"],
-        [data-testid="stSidebarCollapsedControl"],
-        [data-testid="stSidebarCollapseButton"],
-        button[aria-label*="sidebar" i],
-        button[title*="sidebar" i] {{
+        [data-testid="stSidebarCollapseButton"] {{
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -108,18 +104,57 @@ def _apply_executive_styles():
             border: 1px solid #6B74AA !important;
             border-radius: 8px !important;
             box-shadow: none !important;
+            outline: none !important;
+            z-index: 1000000 !important;
+        }}
+
+        [data-testid="stSidebarCollapseButton"]:focus,
+        [data-testid="stSidebarCollapseButton"]:focus-visible,
+        [data-testid="stSidebarCollapseButton"]:active {{
+            box-shadow: none !important;
+            outline: none !important;
+        }}
+
+        [data-testid="stSidebarCollapseButton"],
+        [data-testid="stSidebarCollapseButton"] * {{
+            box-shadow: none !important;
+        }}
+
+        [data-testid="stSidebarCollapseButton"] > *,
+        [data-testid="stSidebarCollapseButton"] > div,
+        [data-testid="stSidebarCollapseButton"] span {{
+            border: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            outline: none !important;
+        }}
+
+        [data-testid="collapsedControl"],
+        [data-testid="stSidebarCollapsedControl"] {{
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            color: #FFFFFF !important;
+            background-color: #373E57 !important;
+            border: 1px solid #6B74AA !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            outline: none !important;
             z-index: 1000000 !important;
         }}
 
         [data-testid="collapsedControl"] > *,
         [data-testid="stSidebarCollapsedControl"] > *,
-        [data-testid="stSidebarCollapseButton"] > *,
         button[aria-label*="sidebar" i] > *,
         button[title*="sidebar" i] > * {{
             border: none !important;
             background: transparent !important;
             background-color: transparent !important;
             box-shadow: none !important;
+            outline: none !important;
         }}
 
         /* 사이드바 배경 및 내부 요소 (남색 계열 통일) */
