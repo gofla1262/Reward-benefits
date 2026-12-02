@@ -516,16 +516,26 @@ def _apply_executive_styles():
             align-items: stretch;
         }}
 
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+            display: flex;
+            flex-direction: column;
+            min-width: 0 !important;
+        }}
+
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
         .tab3-action-row [data-testid="stMarkdownContainer"] {{
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }}
 
         .tab3-action-card {{
             width: 100%;
+            height: 100%;
             min-height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
@@ -544,6 +554,7 @@ def _apply_executive_styles():
             display: flex;
             align-items: flex-start;
             gap: 10px;
+            min-height: 3.4rem;
             padding-bottom: 10px;
             border-bottom: 1px solid #4A5273;
             min-width: 0;
@@ -577,15 +588,20 @@ def _apply_executive_styles():
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: stretch;
+            align-items: stretch;
             gap: 8px;
             min-width: 0;
         }}
 
         .tab3-item-row {{
+            flex: 1;
             width: 100%;
             box-sizing: border-box;
-            display: block;
+            display: flex;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
@@ -3073,7 +3089,7 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = action_cards[row_idx * 2 + col_idx]
             item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
+                f'<div class="tab3-item-row"><div><span class="tab3-item-tag">{tag}</span> {desc}</div></div>'
                 for tag, desc in card["items"]
             )
             with cols[col_idx]:
@@ -3181,7 +3197,7 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = next_reward_cards[row_idx * 2 + col_idx]
             item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
+                f'<div class="tab3-item-row"><div><span class="tab3-item-tag">{tag}</span> {desc}</div></div>'
                 for tag, desc in card["items"]
             )
             with cols[col_idx]:
