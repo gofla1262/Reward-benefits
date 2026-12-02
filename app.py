@@ -2870,11 +2870,6 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
         st.info("선택된 세그먼트 필터 조건에 해당하는 고객 데이터가 없습니다.")
         return
 
-    st.caption(
-        "※ 결측 세그먼트(Unknown)는 '데이터 미수집/저관여군'으로 구분 표기되며, "
-        "informational 오퍼는 완료 이벤트가 없으므로 '열람 후 유효기간 내 결제 전환율(%)'로 표기합니다."
-    )
-
     df_inc_bd, _ = _compute_segment_offer_breakdown(
         filtered_customers, filtered_events, filtered_offers, "income_tier", INCOME_ORDER
     )
@@ -2882,7 +2877,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
         filtered_customers, filtered_events, filtered_offers, "age_group", AGE_ORDER
     )
 
-    st.subheader("1) 세그먼트별 추천 오퍼 믹스 카드 (2×2)")
+    st.subheader("1) 세그먼트별 추천 오퍼 믹스 카드")
     st.caption(
         "가로 누적 막대로 BOGO / Discount / Informational 추천 비중(%)을 확인하고, "
         "각 카드의 [상세 보기] 버튼을 눌러 세부 셀 및 추천 개별 오퍼 성과를 바로 아래에 펼쳐보세요."
@@ -2954,7 +2949,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
 
     st.divider()
 
-    st.subheader("2) 소득구간별 진성완료율 / 열람율 (offer_type별)")
+    st.subheader("2) 소득구간별 진성완료율 / 열람율")
     _render_segment_grouped_chart(
         df_inc_bd,
         title_text="소득구간별 오퍼 유형(bogo · discount · informational) 진성완료율 · 열람율",
@@ -2967,7 +2962,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
 
     st.divider()
 
-    st.subheader("3) 연령·나이구간별 진성완료율 / 열람율 (offer_type별)")
+    st.subheader("3) 연령·나이구간별 진성완료율 / 열람율")
     _render_segment_grouped_chart(
         df_age_bd,
         title_text="연령·나이구간별 오퍼 유형(bogo · discount · informational) 진성완료율 · 열람율",
