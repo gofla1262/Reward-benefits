@@ -499,6 +499,10 @@ def _apply_executive_styles():
             line-height: 1.35;
         }}
 
+        .tab1-compact-gap {{
+            height: 0.5rem;
+        }}
+
         .tab3-action-row {{
             margin-top: 0;
             margin-bottom: 1.25rem;
@@ -1585,35 +1589,6 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
 
-def render_channel_avg_rate_expander(filtered_events, filtered_offers):
-    """채널 조합별 합계 기준 발송 대비 완료율 접이식 상세 안내"""
-    df_ch, df_offers_rate = _compute_channel_sent_conversion_rates(
-        filtered_events, filtered_offers
-    )
-    if df_ch.empty or df_offers_rate.empty:
-        return
-
-    total_rec = int(df_offers_rate["발송(received)"].sum())
-    total_vw = int(df_offers_rate["열람(viewed)"].sum())
-    total_conv = int(df_offers_rate["진성완료"].sum())
-    if total_rec == 0 and total_vw == 0 and total_conv == 0:
-        return
-
-    with st.expander("채널 조합별 발송 대비 완료율 상세표 및 포함 오퍼 목록", expanded=False):
-        st.dataframe(df_ch, use_container_width=True, hide_index=True)
-        offer_detail_cols = [
-            "축약명",
-            "offer_id",
-            "offer_type",
-            "channels_str",
-            "발송(received)",
-            "열람(viewed)",
-            "진성완료",
-            "발송 대비 진성 완료율(%)",
-        ]
-        st.dataframe(df_offers_rate[offer_detail_cols], use_container_width=True, hide_index=True)
-
-
 def _compute_informational_purchase_metrics(filtered_events, filtered_offers):
     """
     실제 필터링된 CSV 데이터만을 바탕으로 informational 오퍼(2종) 열람 후
@@ -1868,35 +1843,6 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
 
-def render_informational_purchase_expander(filtered_events, filtered_offers):
-    """informational 오퍼 기간 내 구매 전환 접이식 상세 안내"""
-    df_info = _compute_informational_purchase_metrics(
-        filtered_events, filtered_offers
-    )
-    if df_info.empty:
-        return
-
-    total_vw = int(pd.to_numeric(df_info["열람(viewed)"], errors="coerce").fillna(0).sum())
-    if total_vw == 0:
-        return
-
-    with st.expander("informational 오퍼 기간 내 구매 전환 상세표", expanded=False):
-        detail_cols = [
-            "오퍼 구분",
-            "offer_id",
-            "유효기간(일)",
-            "유효기간(시간)",
-            "채널 조합",
-            "발송(received)",
-            "열람(viewed)",
-            "기간 내 구매 전환 열람",
-            "기간 내 총 결제 건수",
-            "구매 전환율(%)",
-            "평균 결제 금액($)",
-        ]
-        st.dataframe(df_info[detail_cols], use_container_width=True, hide_index=True)
-
-
 def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
     """
     상단 4개 KPI 카드 렌더링 (테두리·위치·크기 완전 통일):
@@ -1989,7 +1935,7 @@ def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
 
 def render_offer_id_rate_chart(filtered_events, filtered_offers):
     """
-    좌상단: offer_type 그룹별 · offer_id별 열람율 · 진성 완료율 가로 막대 그래프 + 접이식 상세 안내
+    좌상단: offer_type 그룹별 · offer_id별 열람율 · 진성 완료율 가로 막대 그래프
     """
     st.subheader("열람율 · 진성 완료율")
     st.caption("열람율(%) = 열람 ÷ 발송 | 진성 완료율(%) = 유효기간 내 전환 열람 ÷ 열람")
@@ -2062,30 +2008,13 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
-    with st.expander("항목별 offer_id 및 오퍼 조건 상세 안내", expanded=False):
-        guide_cols = [
-            "표시 라벨",
-            "offer_id",
-            "offer_type",
-            "reward",
-            "difficulty",
-            "duration",
-            "channels_str",
-            "발송(received)",
-            "열람(viewed)",
-            "진성완료",
-            "열람율(%)",
-            "진성완료율(%)",
-        ]
-        st.dataframe(df_id[guide_cols], use_container_width=True, hide_index=True)
-
 
 def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     """
-    우상단: 개별 offer_id별 보상 비용·효율 버블 차트 + 접이식 비용 상세표
+    우상단: 개별 offer_id별 보상 비용·효율 버블 차트
     """
     st.subheader("비용·효율 버블 차트")
-    st.caption("X축: 달성 허들($) | Y축: 진성 완료율(%) | 크기: 총 지급 리워드($)")
+    st.caption("X축: 달성 허들($)  |  Y축: 진성 완료율(%)  |  크기: 총 지급 리워드($)")
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
@@ -2157,18 +2086,6 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
-
-    with st.expander("개별 오퍼별 지급 리워드 및 비용 상세표", expanded=False):
-        cost_cols = [
-            "표시 라벨",
-            "offer_type",
-            "difficulty",
-            "reward",
-            "완료건수(completed)",
-            "지급리워드($)",
-            "진성완료율(%)",
-        ]
-        st.dataframe(df_id[cost_cols], use_container_width=True, hide_index=True)
 
 
 def render_tab1_insights(filtered_events, filtered_offers):
@@ -3345,7 +3262,7 @@ if __name__ == "__main__":
                 sidebar_res["filtered_offers"],
             )
 
-        st.divider()
+        st.markdown('<div class="tab1-compact-gap"></div>', unsafe_allow_html=True)
         st.markdown('<div class="tab1-bottom-row">', unsafe_allow_html=True)
         bottom_left, bottom_right = st.columns([1.0, 1.0], gap="large")
         with bottom_left:
@@ -3359,23 +3276,6 @@ if __name__ == "__main__":
                 sidebar_res["filtered_offers"],
             )
         st.markdown("</div>", unsafe_allow_html=True)
-
-        exp_left, exp_right = st.columns([1.0, 1.0], gap="large")
-        with exp_left:
-            render_channel_avg_rate_expander(
-                sidebar_res["filtered_events"],
-                sidebar_res["filtered_offers"],
-            )
-        with exp_right:
-            render_informational_purchase_expander(
-                sidebar_res["filtered_events"],
-                sidebar_res["filtered_offers"],
-            )
-
-        st.caption(
-            "※ informational 오퍼는 리워드 지급 및 완료 이벤트가 없으므로 "
-            "채널 조합별 합계 기준 발송 대비 완료율 집계(분자·분모)에서 제외했습니다."
-        )
 
         render_tab1_insights(
             sidebar_res["filtered_events"],
