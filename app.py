@@ -372,8 +372,8 @@ def _apply_executive_styles():
 
         .kpi-box-accent {{
             background-color: #373E57;
-            border: 1px solid #6B74AA;
-            border-left: 4px solid #6B74AA;
+            border: 1px solid #4A5273;
+            border-radius: 10px;
         }}
 
         .kpi-box-label {{
@@ -1941,7 +1941,7 @@ def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
             f"""
             <div class="kpi-box" title="필터링된 이벤트 중 event == 'transaction'의 amount 합계">
                 <div class="kpi-box-label">총 결제액</div>
-                <div class="kpi-box-value">${total_payment:,.2f}</div>
+                <div class="kpi-box-value">${total_payment:,.0f}</div>
                 <div class="kpi-box-sub">기준: transaction amount 합계</div>
             </div>
             """,
@@ -1953,7 +1953,7 @@ def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
             f"""
             <div class="kpi-box" title="필터링된 이벤트 중 event == 'offer completed'의 reward 합계 (결측 0 처리)">
                 <div class="kpi-box-label">총 지급 리워드</div>
-                <div class="kpi-box-value">${total_reward:,.2f}</div>
+                <div class="kpi-box-value">${total_reward:,.0f}</div>
                 <div class="kpi-box-sub">기준: offer completed reward 합계</div>
             </div>
             """,
@@ -1963,7 +1963,7 @@ def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
     with col3:
         st.markdown(
             f"""
-            <div class="kpi-box kpi-box-accent" title="(총 지급 리워드 ÷ 총 결제액) × 100 (총 결제액 0일 때 0.00%)">
+            <div class="kpi-box" title="(총 지급 리워드 ÷ 총 결제액) × 100 (총 결제액 0일 때 0.00%)">
                 <div class="kpi-box-label">결제 대비 리워드 비용률</div>
                 <div class="kpi-box-value">{cost_ratio_str}</div>
                 <div class="kpi-box-sub">기준: (총 지급 리워드 / 총 결제액) × 100</div>
