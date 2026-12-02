@@ -1573,18 +1573,17 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     )
 
     max_r = max(rates) if rates else 0.0
-    fig = _style_plotly_fig(fig, height=370, margin=dict(l=12, r=24, t=28, b=28))
+    fig = _style_plotly_fig(fig, height=370, margin=dict(l=8, r=24, t=28, b=28))
     fig.update_layout(
         showlegend=False,
         xaxis=dict(
             title="발송 대비 진성 완료율(%)",
-            domain=[0.24, 0.88],
-            range=[0, max(20.0, max_r * 1.18)] if max_r > 0 else [0, 20.0],
+            range=[0, max(20.0, max_r * 1.12)] if max_r > 0 else [0, 20.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
         ),
-        yaxis=dict(title="", showgrid=False, automargin=True),
+        yaxis=dict(title="", showgrid=False),
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
@@ -1994,7 +1993,7 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     max_val = max(vw_rates + cv_rates) if (vw_rates or cv_rates) else 0.0
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=16, r=20, t=34, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=8, r=24, t=34, b=28))
     fig.update_layout(
         barmode="group",
         xaxis=dict(
@@ -2004,7 +2003,7 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
             gridcolor="#4A5273",
             zeroline=False,
         ),
-        yaxis=dict(title="", showgrid=False, automargin=True),
+        yaxis=dict(title="", showgrid=False),
     )
 
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
