@@ -516,15 +516,25 @@ def _apply_executive_styles():
             align-items: stretch;
         }}
 
-        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }}
+
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
+        .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
         .tab3-action-row [data-testid="stMarkdownContainer"] {{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
         }}
 
         .tab3-action-card {{
+            flex: 1;
             width: 100%;
             height: 100%;
             box-sizing: border-box;
@@ -560,7 +570,7 @@ def _apply_executive_styles():
             border-radius: 6px;
             padding: 3px 8px;
             line-height: 1.35;
-            margin-top: 2px;
+            margin-top: 0;
         }}
 
         .tab3-card-title {{
@@ -569,7 +579,7 @@ def _apply_executive_styles():
             font-size: 0.98rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.4;
+            line-height: 1.35;
             margin: 0;
             word-break: break-word;
         }}
