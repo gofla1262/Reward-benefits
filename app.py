@@ -463,62 +463,10 @@ def _apply_executive_styles():
             word-break: keep-all;
         }}
 
-        .tab2-mix-row div[data-testid="stVerticalBlockBorderWrapper"] {{
+        div[data-testid="stVerticalBlockBorderWrapper"] {{
             background-color: #373E57;
             border-color: #4A5273 !important;
             border-radius: 10px;
-        }}
-
-        .tab2-mix-row [data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerticalBlock"] {{
-            gap: 0.25rem !important;
-        }}
-
-        .tab2-mix-row [data-testid="stMarkdownContainer"] p,
-        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 {{
-            margin-top: 0.15rem !important;
-            margin-bottom: 0.15rem !important;
-        }}
-
-        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 {{
-            margin-bottom: 0px !important;
-        }}
-
-        .tab2-mix-row [data-testid="stMarkdownContainer"] h3 + [data-testid="stCaptionContainer"],
-        .tab2-mix-row [data-testid="stMarkdownContainer"]:has(h3) + [data-testid="stCaptionContainer"] {{
-            margin-top: -0.3rem !important;
-        }}
-
-        .tab2-mix-row [data-testid="stCaptionContainer"] {{
-            margin-top: 0.05rem !important;
-            margin-bottom: 0.1rem !important;
-        }}
-
-        .tab2-mix-row [data-testid="stCaptionContainer"] p {{
-            margin-top: 0.05rem !important;
-            margin-bottom: 0.1rem !important;
-            line-height: 1.32 !important;
-        }}
-
-        .tab2-mix-row [data-testid="stPlotlyChart"] {{
-            margin-top: 0.05rem !important;
-            margin-bottom: 0.05rem !important;
-        }}
-
-        .tab2-mix-row [data-testid="stMarkdownContainer"] ul,
-        .tab2-mix-row [data-testid="stMarkdownContainer"] li {{
-            margin: 0 !important;
-            padding: 0 !important;
-            line-height: 1.28 !important;
-        }}
-
-        .tab2-mix-row [data-testid="stMarkdownContainer"] ul {{
-            padding-left: 1.15rem !important;
-            margin-top: 0px !important;
-            margin-bottom: 0.05rem !important;
-        }}
-
-        .tab2-mix-row .stButton {{
-            margin-top: 0.2rem !important;
         }}
 
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] {{
@@ -2953,20 +2901,33 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
 
         for row_idx in range(2):
             row_cards = [cards_data[row_idx * 2], cards_data[row_idx * 2 + 1]]
-            st.markdown('<div class="tab2-mix-row">', unsafe_allow_html=True)
             row_cols = st.columns(2, gap="large")
             for col_idx, c in enumerate(row_cards):
                 is_open = st.session_state["tab2_active_drilldown_card_id"] == c["card_id"]
                 with row_cols[col_idx]:
                     with st.container(border=True):
-                        st.markdown(f"### {c['title']}")
-                        st.caption(c["subtitle"])
+                        st.markdown(
+                            f"""
+                            <div style="margin:0; padding:0;">
+                                <h3 style="margin:0 0 2px 0; padding:0; line-height:1.25;">{c['title']}</h3>
+                                <div style="margin:0; padding:0; font-size:0.86rem; color:#C4CAE0; line-height:1.3;">{c['subtitle']}</div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
                         _render_card_mix_horizontal_bar(c)
                         st.markdown(
-                            f"**추천 믹스:** BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%"
+                            f"""
+                            <div style="margin:0 0 4px 0; padding:0; font-size:0.95rem; line-height:1.35;">
+                                <strong>추천 믹스:</strong> BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%
+                            </div>
+                            <ul style="margin:0; padding-left:1.15rem; line-height:1.32;">
+                                <li style="margin:0 0 2px 0; padding:0;">{c['hurdle_guide']}</li>
+                                <li style="margin:0; padding:0;">{c['channel_guide']}</li>
+                            </ul>
+                            """,
+                            unsafe_allow_html=True,
                         )
-                        st.markdown(f"- {c['hurdle_guide']}")
-                        st.markdown(f"- {c['channel_guide']}")
                         st.caption(c["basis_note"])
                         btn_label = "상세 닫기" if is_open else "상세 보기"
                         if st.button(
@@ -2980,7 +2941,6 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                             else:
                                 st.session_state["tab2_active_drilldown_card_id"] = c["card_id"]
                             st.rerun()
-            st.markdown("</div>", unsafe_allow_html=True)
 
             active_in_row = next(
                 (
