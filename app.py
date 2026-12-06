@@ -519,24 +519,24 @@ def _apply_executive_styles():
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
             display: flex;
             flex-direction: column;
-            min-width: 0 !important;
+            min-width: 0;
         }}
 
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
         .tab3-action-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
         .tab3-action-row [data-testid="stMarkdownContainer"] {{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
         }}
 
         .tab3-action-card {{
+            flex: 1;
             width: 100%;
             height: 100%;
-            min-height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -551,10 +551,10 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
+            min-height: 3.1rem;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
-            min-height: 3.4rem;
             padding-bottom: 10px;
             border-bottom: 1px solid #4A5273;
             min-width: 0;
@@ -570,7 +570,7 @@ def _apply_executive_styles():
             border-radius: 6px;
             padding: 3px 8px;
             line-height: 1.35;
-            margin-top: 2px;
+            margin-top: 0;
         }}
 
         .tab3-card-title {{
@@ -579,7 +579,7 @@ def _apply_executive_styles():
             font-size: 0.98rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.4;
+            line-height: 1.35;
             margin: 0;
             word-break: break-word;
         }}
@@ -588,8 +588,7 @@ def _apply_executive_styles():
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: stretch;
-            align-items: stretch;
+            justify-content: space-between;
             gap: 8px;
             min-width: 0;
         }}
@@ -599,9 +598,8 @@ def _apply_executive_styles():
             width: 100%;
             box-sizing: border-box;
             display: flex;
-            align-items: center;
-            align-content: center;
-            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: center;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
@@ -761,6 +759,44 @@ def _sanitize_multiselect_state(widget_key, valid_options):
     return st.session_state[widget_key]
 
 
+def _sanitize_slider_range_state(widget_key, valid_options):
+    """범위 슬라이더 상태를 유효 옵션 범위 (first_opt, last_opt)로 안전하게 유지"""
+    if not valid_options:
+        st.session_state[widget_key] = (None, None)
+        return (None, None)
+    first_opt = valid_options[0]
+    last_opt = valid_options[-1]
+    cur = st.session_state.get(widget_key)
+    if not isinstance(cur, (tuple, list)) or len(cur) != 2:
+        st.session_state[widget_key] = (first_opt, last_opt)
+        return (first_opt, last_opt)
+    start_val, end_val = cur[0], cur[1]
+    if start_val not in valid_options:
+        start_val = first_opt
+    if end_val not in valid_options:
+        end_val = last_opt
+    start_idx = valid_options.index(start_val)
+    end_idx = valid_options.index(end_val)
+    if start_idx > end_idx:
+        start_idx, end_idx = end_idx, start_idx
+    st.session_state[widget_key] = (valid_options[start_idx], valid_options[end_idx])
+    return st.session_state[widget_key]
+
+
+def _expand_slider_range(valid_options, range_val):
+    """(start_val, end_val) 구간의 시작 인덱스부터 끝 인덱스까지의 항목 리스트 반환"""
+    if not valid_options or not isinstance(range_val, (tuple, list)) or len(range_val) != 2:
+        return []
+    start_val, end_val = range_val[0], range_val[1]
+    if start_val not in valid_options or end_val not in valid_options:
+        return list(valid_options)
+    start_idx = valid_options.index(start_val)
+    end_idx = valid_options.index(end_val)
+    if start_idx > end_idx:
+        start_idx, end_idx = end_idx, start_idx
+    return list(valid_options[start_idx : end_idx + 1])
+
+
 def reset_filters():
     """모든 필터 위젯(flt_*)을 기본값으로 초기화"""
     customers_df = st.session_state["df_customers"]
@@ -782,8 +818,12 @@ def reset_filters():
 
     st.session_state["flt_offer_type"] = list(offer_type_opts)
     st.session_state["flt_channels_str"] = list(channel_opts)
-    st.session_state["flt_income_tier"] = list(income_opts)
-    st.session_state["flt_age_group"] = list(age_opts)
+    st.session_state["flt_income_tier"] = (
+        (income_opts[0], income_opts[-1]) if income_opts else (None, None)
+    )
+    st.session_state["flt_age_group"] = (
+        (age_opts[0], age_opts[-1]) if age_opts else (None, None)
+    )
 
 
 def _safe_series(df, col_name, default_val=None):
@@ -830,8 +870,8 @@ def render_sidebar():
 
     _sanitize_multiselect_state("flt_offer_type", offer_type_opts)
     _sanitize_multiselect_state("flt_channels_str", channel_opts)
-    _sanitize_multiselect_state("flt_income_tier", income_all_opts)
-    _sanitize_multiselect_state("flt_age_group", age_all_opts)
+    default_income_range = _sanitize_slider_range_state("flt_income_tier", income_all_opts)
+    default_age_range = _sanitize_slider_range_state("flt_age_group", age_all_opts)
 
     with st.sidebar:
         badge_label = (
@@ -870,23 +910,35 @@ def render_sidebar():
 
         st.markdown("#### 세그먼트 필터")
 
-        selected_income = st.multiselect(
-            "소득 구간 (income_tier)",
-            options=income_all_opts,
-            key="flt_income_tier",
-            placeholder="소득 구간을 선택하세요",
-        )
+        if len(income_all_opts) >= 2:
+            selected_income_range = st.select_slider(
+                "소득 구간 (income_tier)",
+                options=income_all_opts,
+                value=default_income_range,
+                key="flt_income_tier",
+            )
+            selected_income = _expand_slider_range(income_all_opts, selected_income_range)
+        elif len(income_all_opts) == 1:
+            selected_income = list(income_all_opts)
+        else:
+            selected_income = []
 
-        selected_age = st.multiselect(
-            "연령대 (age_group)",
-            options=age_all_opts,
-            key="flt_age_group",
-            placeholder="연령대를 선택하세요",
-        )
+        if len(age_all_opts) >= 2:
+            selected_age_range = st.select_slider(
+                "연령대 (age_group)",
+                options=age_all_opts,
+                value=default_age_range,
+                key="flt_age_group",
+            )
+            selected_age = _expand_slider_range(age_all_opts, selected_age_range)
+        elif len(age_all_opts) == 1:
+            selected_age = list(age_all_opts)
+        else:
+            selected_age = []
 
         empty_filter_selected = (
-            (len(selected_income) == 0)
-            or (len(selected_age) == 0)
+            (len(income_all_opts) > 0 and len(selected_income) == 0)
+            or (len(age_all_opts) > 0 and len(selected_age) == 0)
             or (len(offer_type_opts) > 0 and len(selected_offer_types) == 0)
             or (len(channel_opts) > 0 and len(selected_channels) == 0)
         )
@@ -906,7 +958,11 @@ def render_sidebar():
         else:
             cust_income = _safe_series(customers, "income_tier", "Unknown").astype(str)
             cust_age = _safe_series(customers, "age_group", "Unknown").astype(str)
-            cust_mask = cust_income.isin(selected_income) & cust_age.isin(selected_age)
+            cust_mask = pd.Series([True] * len(customers), index=customers.index)
+            if len(income_all_opts) > 0:
+                cust_mask = cust_mask & cust_income.isin(selected_income)
+            if len(age_all_opts) > 0:
+                cust_mask = cust_mask & cust_age.isin(selected_age)
             filtered_customers = customers.loc[cust_mask].copy()
 
             offers_safe = _ensure_offer_id_col(offers)
@@ -3089,7 +3145,7 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = action_cards[row_idx * 2 + col_idx]
             item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><div><span class="tab3-item-tag">{tag}</span> {desc}</div></div>'
+                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
                 for tag, desc in card["items"]
             )
             with cols[col_idx]:
@@ -3197,7 +3253,7 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = next_reward_cards[row_idx * 2 + col_idx]
             item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><div><span class="tab3-item-tag">{tag}</span> {desc}</div></div>'
+                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
                 for tag, desc in card["items"]
             )
             with cols[col_idx]:
