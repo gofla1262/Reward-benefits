@@ -677,6 +677,7 @@ def _apply_executive_styles():
         .tab3-card-header {{
             height: 68px;
             min-height: 68px;
+            max-height: 68px;
             box-sizing: border-box;
             display: flex;
             align-items: center;
@@ -715,17 +716,20 @@ def _apply_executive_styles():
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            gap: 8px;
+            gap: 10px;
             min-width: 0;
         }}
 
         .tab3-item-row {{
-            flex: 1;
+            flex: 0 0 88px;
+            height: 88px;
+            min-height: 88px;
+            max-height: 88px;
             width: 100%;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             background-color: #2D3348;
             border: 1px solid rgba(196, 202, 224, 0.14);
             border-radius: 8px;
