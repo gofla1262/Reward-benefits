@@ -2173,10 +2173,8 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     """
     좌상단: offer_type 그룹별 · offer_id별 열람율 · 진성 완료율 가로 막대 그래프
     """
-    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("열람율 · 진성 완료율")
     st.caption("열람율(%) = 열람 ÷ 발송 | 진성 완료율(%) = 유효기간 내 전환 열람 ÷ 열람")
-    st.markdown("</div>", unsafe_allow_html=True)
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
@@ -2231,10 +2229,9 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     max_val = max(vw_rates + cv_rates) if (vw_rates or cv_rates) else 0.0
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=20, r=24, t=48, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=8, r=24, t=34, b=28))
     fig.update_layout(
         barmode="group",
-        legend=dict(yanchor="bottom", y=1.03, xanchor="left", x=0),
         xaxis=dict(
             title="비율(%)",
             range=[0, max(102.0, max_val * 1.06)] if max_val > 0 else [0, 102.0],
@@ -2252,10 +2249,8 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     """
     우상단: 개별 offer_id별 보상 비용·효율 버블 차트
     """
-    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("비용·효율 버블 차트")
     st.caption("X축: 달성 허들($)  |  Y축: 진성 완료율(%)  |  크기: 총 지급 리워드($)")
-    st.markdown("</div>", unsafe_allow_html=True)
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
@@ -2308,9 +2303,8 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     max_diff = pd.to_numeric(df_id["difficulty"], errors="coerce").fillna(0.0).max()
     max_cv = pd.to_numeric(df_id["진성완료율(%)"], errors="coerce").fillna(0.0).max()
 
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=20, r=24, t=48, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=20, r=24, t=38, b=28))
     fig.update_layout(
-        legend=dict(yanchor="bottom", y=1.03, xanchor="left", x=0),
         xaxis=dict(
             title="달성 허들($)",
             range=[-1.5, max(24.0, float(max_diff) * 1.18)] if pd.notna(max_diff) else [0, 24.0],
@@ -3495,7 +3489,7 @@ if __name__ == "__main__":
     )
 
     with tab1:
-        top_left, top_right = st.columns([1.15, 1.0], gap="large")
+        top_left, top_right = st.columns([1.25, 1.0], gap="large")
         with top_left:
             render_offer_id_rate_chart(
                 sidebar_res["filtered_events"],
