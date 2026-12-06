@@ -221,6 +221,8 @@ def _apply_executive_styles():
             background: #2D3348 !important;
             border: 1px solid #454E70 !important;
             border-radius: 8px !important;
+            padding-top: 4px !important;
+            padding-bottom: 4px !important;
             color: #F1F5F9 !important;
         }}
 
@@ -234,22 +236,49 @@ def _apply_executive_styles():
             background-color: transparent !important;
         }}
 
-        /* 사이드바 멀티셀렉트 태그(남색 계열로 통일) */
+        /* 사이드바 멀티셀렉트 태그 블록 크기 축소 */
         section[data-testid="stSidebar"] [data-baseweb="tag"],
-        section[data-testid="stSidebar"] [data-baseweb="tag"] > span,
         section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
             background-color: #3B4363 !important;
             background: #3B4363 !important;
             border: 1px solid #5E6A94 !important;
-            border-radius: 6px !important;
+            border-radius: 5px !important;
             color: #F8FAFC !important;
+            height: auto !important;
+            min-height: 22px !important;
+            padding: 1px 6px !important;
+            margin: 2px 4px 2px 0 !important;
+            font-size: 0.74rem !important;
+            line-height: 1.25 !important;
+            max-width: 100% !important;
         }}
 
-        section[data-testid="stSidebar"] [data-baseweb="tag"] span,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] > span,
+        section[data-testid="stSidebar"] span[data-baseweb="tag"] > span {{
+            background-color: transparent !important;
+            background: transparent !important;
+            border: none !important;
+            color: #F8FAFC !important;
+            font-size: 0.74rem !important;
+            line-height: 1.25 !important;
+            padding: 0 2px 0 0 !important;
+            margin: 0 !important;
+        }}
+
+        section[data-testid="stSidebar"] [data-baseweb="tag"] span[role="presentation"],
+        section[data-testid="stSidebar"] [data-baseweb="tag"] > span:last-child {{
+            margin-left: 3px !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }}
+
         section[data-testid="stSidebar"] [data-baseweb="tag"] svg {{
             color: #F8FAFC !important;
             fill: #F8FAFC !important;
             background-color: transparent !important;
+            width: 12px !important;
+            height: 12px !important;
         }}
 
         /* 사이드바 멀티셀렉트 우측 클리어/드롭다운 아이콘 영역 */
