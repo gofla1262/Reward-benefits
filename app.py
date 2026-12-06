@@ -157,7 +157,7 @@ def _apply_executive_styles():
             outline: none !important;
         }}
 
-        /* 사이드바 배경 및 내부 요소 (차분한 남색-슬레이트 톤 통일) */
+        /* 사이드바 배경 및 내부 요소 (차분한 남색-슬레이트 톤 통일 및 밀도 정돈) */
         .stApp [data-testid="stSidebar"],
         section[data-testid="stSidebar"],
         section[data-testid="stSidebar"] > div {{
@@ -167,20 +167,50 @@ def _apply_executive_styles():
             color: #E2E8F0 !important;
         }}
 
+        section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {{
+            padding-top: 0.75rem !important;
+            padding-bottom: 1.0rem !important;
+        }}
+
+        section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{
+            gap: 0.45rem !important;
+        }}
+
+        section[data-testid="stSidebar"] hr {{
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+        }}
+
+        section[data-testid="stSidebar"] h4 {{
+            margin-top: 0.1rem !important;
+            margin-bottom: 0.15rem !important;
+            font-size: 0.92rem !important;
+        }}
+
         .stApp [data-testid="stSidebar"] label,
         .stApp [data-testid="stSidebar"] label p,
         .stApp [data-testid="stSidebar"] .stMarkdown p,
         .stApp [data-testid="stSidebar"] .stMarkdown h4,
         .stApp [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
             color: #D6DCEB !important;
+            font-size: 0.82rem !important;
         }}
 
-        /* 데이터 소스 안내 박스 (차분한 슬레이트-인디고로 통일) */
+        /* 데이터 소스 안내 박스 (글자 크기 0.82rem 및 패딩/최소 높이 축소) */
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
         .stApp [data-testid="stSidebar"] .stAlert {{
             background-color: #31374F !important;
             border: 1px solid #4A5273 !important;
-            border-radius: 8px !important;
+            border-radius: 7px !important;
+            padding: 7px 10px !important;
+            min-height: 0 !important;
+        }}
+
+        .stApp [data-testid="stSidebar"] [data-testid="stAlert"] > div,
+        .stApp [data-testid="stSidebar"] .stAlert > div {{
+            padding: 0 !important;
+            min-height: 0 !important;
+            gap: 6px !important;
         }}
 
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] *,
@@ -189,16 +219,21 @@ def _apply_executive_styles():
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] div {{
             color: #E6EBF5 !important;
             background-color: transparent !important;
+            font-size: 0.82rem !important;
+            line-height: 1.3 !important;
         }}
 
-        /* 전체 필터 초기화 버튼 (보조 위계로 차분하게 조정) */
+        /* 전체 필터 초기화 버튼 (높이·패딩 축소 및 보조 위계 조정) */
         .stApp [data-testid="stSidebar"] .stButton > button {{
             background-color: #2E344B !important;
             background: #2E344B !important;
             color: #D8DFEE !important;
             border: 1px solid #4A5273 !important;
-            border-radius: 8px !important;
+            border-radius: 7px !important;
             font-weight: 500 !important;
+            font-size: 0.82rem !important;
+            min-height: 30px !important;
+            padding: 4px 10px !important;
         }}
 
         .stApp [data-testid="stSidebar"] .stButton > button:hover {{
@@ -222,9 +257,9 @@ def _apply_executive_styles():
             background-color: #2D3348 !important;
             background: #2D3348 !important;
             border: 1px solid #454E70 !important;
-            border-radius: 8px !important;
-            padding-top: 4px !important;
-            padding-bottom: 4px !important;
+            border-radius: 7px !important;
+            padding: 2px 6px !important;
+            min-height: 32px !important;
             color: #E2E8F0 !important;
         }}
 
@@ -236,22 +271,23 @@ def _apply_executive_styles():
 
         section[data-testid="stSidebar"] [data-baseweb="select"] input {{
             background-color: transparent !important;
+            font-size: 0.78rem !important;
         }}
 
-        /* 사이드바 멀티셀렉트 태그 블록 크기 축소 및 뮤트 인디고 톤 적용 */
+        /* 사이드바 멀티셀렉트 태그 블록 패딩·높이·여백 컴팩트화 */
         section[data-testid="stSidebar"] [data-baseweb="tag"],
         section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
             background-color: #465075 !important;
             background: #465075 !important;
             border: 1px solid #6B74AA !important;
-            border-radius: 5px !important;
+            border-radius: 4px !important;
             color: #E8ECF7 !important;
-            height: auto !important;
-            min-height: 22px !important;
-            padding: 1px 6px !important;
-            margin: 2px 4px 2px 0 !important;
-            font-size: 0.74rem !important;
-            line-height: 1.25 !important;
+            height: 20px !important;
+            min-height: 20px !important;
+            padding: 0 5px !important;
+            margin: 1.5px 3px 1.5px 0 !important;
+            font-size: 0.71rem !important;
+            line-height: 1.15 !important;
             max-width: 100% !important;
         }}
 
@@ -261,15 +297,15 @@ def _apply_executive_styles():
             background: transparent !important;
             border: none !important;
             color: #E8ECF7 !important;
-            font-size: 0.74rem !important;
-            line-height: 1.25 !important;
-            padding: 0 2px 0 0 !important;
+            font-size: 0.71rem !important;
+            line-height: 1.15 !important;
+            padding: 0 1px 0 0 !important;
             margin: 0 !important;
         }}
 
         section[data-testid="stSidebar"] [data-baseweb="tag"] span[role="presentation"],
         section[data-testid="stSidebar"] [data-baseweb="tag"] > span:last-child {{
-            margin-left: 3px !important;
+            margin-left: 2px !important;
             padding: 0 !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -279,8 +315,8 @@ def _apply_executive_styles():
             color: #D8DFEE !important;
             fill: #D8DFEE !important;
             background-color: transparent !important;
-            width: 12px !important;
-            height: 12px !important;
+            width: 11px !important;
+            height: 11px !important;
         }}
 
         /* 사이드바 멀티셀렉트 우측 클리어/드롭다운 아이콘 영역 */
@@ -295,6 +331,7 @@ def _apply_executive_styles():
         section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stTickBarMax"],
         section[data-testid="stSidebar"] [data-testid="stSlider"] div[data-testid="stThumbValue"] {{
             color: #9DA7C9 !important;
+            font-size: 0.76rem !important;
         }}
 
         section[data-testid="stSidebar"] [data-testid="stSlider"] div[role="slider"] {{
