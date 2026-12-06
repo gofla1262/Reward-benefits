@@ -480,6 +480,8 @@ def _apply_executive_styles():
         }}
 
         .block-container {{
+            max-width: 1440px;
+            margin: 0 auto;
             padding-top: 2.2rem;
             padding-bottom: 2.5rem;
         }}
