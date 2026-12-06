@@ -731,6 +731,14 @@ def _apply_executive_styles():
             margin-top: 1.25rem;
             margin-bottom: 1.25rem;
         }}
+
+        section[data-testid="stSidebar"] .st-emotion-cache-il56v5,
+        section[data-testid="stSidebar"] .st-emotion-cache-il56v5 *,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] .st-emotion-cache-il56v5,
+        section[data-testid="stSidebar"] [data-baseweb="tag"] .st-emotion-cache-il56v5 * {{
+            font-size: 11px !important;
+            line-height: 1.15 !important;
+        }}
         </style>
         """,
         unsafe_allow_html=True,
