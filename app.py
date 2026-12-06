@@ -78,7 +78,7 @@ TAB3_STEP_STYLES = {
 
 
 def _apply_executive_styles():
-    """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 적용"""
+    """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 및 고정 비율 캔버스 적용"""
     st.markdown(
         f"""
         <style>
@@ -92,6 +92,12 @@ def _apply_executive_styles():
             background-color: #2B3044;
             color: #F1F5F9;
             font-family: {FONT_FAMILY_CSS};
+        }}
+
+        /* 좁은 모니터/태블릿에서도 레이아웃이 찌그러지지 않고 가로 스크롤로 고정 비율 유지 */
+        [data-testid="stAppViewContainer"],
+        section.main {{
+            overflow-x: auto !important;
         }}
 
         /* 아이콘 span은 Material 폰트를 유지해 글자(keyboard_double_arrow_right 등) 노출 방지 */
@@ -223,7 +229,7 @@ def _apply_executive_styles():
             line-height: 1.3 !important;
         }}
 
-        /* 데이터 소스 안내 박스 (12px 수준 축소 및 패딩/최소 높이 조정 · 가운데 정렬) */
+        /* 데이터 소스 안내 박스 */
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
         .stApp [data-testid="stSidebar"] .stAlert,
         .stApp [data-testid="stSidebar"] [data-testid="stNotification"] {{
@@ -267,7 +273,7 @@ def _apply_executive_styles():
             justify-content: center !important;
         }}
 
-        /* 전체 필터 초기화 버튼 (12px 수준 축소 및 높이·패딩 조정) */
+        /* 전체 필터 초기화 버튼 */
         .stApp [data-testid="stSidebar"] .stButton > button {{
             background-color: #2E344B !important;
             background: #2E344B !important;
@@ -325,7 +331,6 @@ def _apply_executive_styles():
             font-size: 11px !important;
         }}
 
-        /* 사이드바 멀티셀렉트 태그 블록 글자 크기(11px)·패딩·높이·여백 컴팩트화 */
         section[data-testid="stSidebar"] [data-baseweb="tag"],
         section[data-testid="stSidebar"] span[data-baseweb="tag"],
         section[data-testid="stSidebar"] [data-baseweb="tag"] *,
@@ -374,14 +379,13 @@ def _apply_executive_styles():
             height: 10px !important;
         }}
 
-        /* 사이드바 멀티셀렉트 우측 클리어/드롭다운 아이콘 영역 */
         section[data-testid="stSidebar"] [data-baseweb="select"] svg {{
             color: #B4BDD6 !important;
             fill: #B4BDD6 !important;
             background-color: transparent !important;
         }}
 
-        /* 사이드바 범위 슬라이더(st.select_slider) 차분한 인디고-슬레이트 톤 통일 */
+        /* 사이드바 범위 슬라이더(st.select_slider) */
         section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stTickBarMin"],
         section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stTickBarMax"],
         section[data-testid="stSidebar"] [data-testid="stSlider"] div[data-testid="stThumbValue"] {{
@@ -479,11 +483,15 @@ def _apply_executive_styles():
             border-color: #A6B0F0 !important;
         }}
 
+        /* 2560x1600 기준 비율을 모든 모니터·태블릿에서 동일하게 고정하는 캔버스 */
         .block-container {{
-            max-width: 1440px;
-            margin: 0 auto;
+            width: 1440px !important;
+            min-width: 1440px !important;
+            max-width: 1440px !important;
+            margin: 0 auto !important;
             padding-top: 2.2rem;
             padding-bottom: 2.5rem;
+            box-sizing: border-box !important;
         }}
 
         .exec-header-sub {{
@@ -1288,9 +1296,6 @@ def _prepare_joined_events(filtered_events, filtered_offers):
 def _compute_genuine_conversion_rate(filtered_events, filtered_offers):
     """
     오퍼 열람(offer viewed) 후 유효기간(duration_hours) 내 완료/결제 진성 전환율 계산.
-- bogo / discount: 열람 시점 이후 duration_hours 이내 offer completed 발생 열람 건수
-- informational: 열람 시점 이후 duration_hours 이내 transaction 발생 열람 건수
-- 분모: 필터링된 이벤트의 offer viewed 건수
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if len(ev) == 0:
@@ -1370,7 +1375,6 @@ def _format_short_num(val):
 def _compute_offer_id_metrics(filtered_events, filtered_offers):
     """
     offer_type 그룹별로 개별 offer_id의 열람율, 진성 완료율, 지급 리워드 총액 및 메타데이터 산출.
-    informational 오퍼는 좌상단 그래프 내 열람율(%)과 진성완료율(%)을 모두 0.0으로 수치화.
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if len(ev) == 0 or "offer_id" not in ev.columns:
@@ -1593,8 +1597,7 @@ def _compute_offer_id_metrics(filtered_events, filtered_offers):
 
 def _compute_channel_sent_conversion_rates(filtered_events, filtered_offers):
     """
-    실제 필터링된 CSV 데이터만을 바탕으로 리워드 완료 대상(bogo, discount) 오퍼만 포함해
-    채널 조합(channels_str)별 합계 기준 발송 대비 완료율(%) = (진성완료 합계 / 발송 합계) * 100 산출.
+    채널 조합(channels_str)별 합계 기준 발송 대비 완료율(%) 산출.
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if len(ev) == 0 or "offer_id" not in ev.columns:
@@ -1827,8 +1830,7 @@ def render_channel_avg_rate_chart(filtered_events, filtered_offers):
 
 def _compute_informational_purchase_metrics(filtered_events, filtered_offers):
     """
-    실제 필터링된 CSV 데이터만을 바탕으로 informational 오퍼(2종) 열람 후
-    각 유효기간(duration_hours: 4일=96시간, 3일=72시간) 내 결제 전환율(%) 및 평균 결제 금액($) 산출.
+    informational 오퍼 열람 후 유효기간 내 결제 전환율(%) 및 평균 결제 금액($) 산출.
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if len(ev) == 0:
@@ -1979,12 +1981,11 @@ def _compute_informational_purchase_metrics(filtered_events, filtered_offers):
 
 def render_informational_purchase_chart(filtered_events, filtered_offers):
     """
-    informational 오퍼(2종) 열람 후 유효기간(4일=96시간, 3일=72시간) 내
-    구매 전환율(%) 막대 + 평균 결제 금액($) 꺾은선 및 금액 주석 단일 Plotly 콤보 차트
+    informational 오퍼(2종) 열람 후 유효기간 내 구매 전환율(%) 막대 + 평균 결제 금액($) 꺾은선 차트
     """
     st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
     st.subheader("informational 오퍼 기간 내 구매 전환·평균 결제")
-    st.caption("좌축: 열람 후 구매 전환율(%) | 우축: 기간 내 평균 결제 금액($)")
+    st.caption(r"좌축: 열람 후 구매 전환율(%) | 우축: 기간 내 평균 결제 금액(\$)")
     st.markdown("</div>", unsafe_allow_html=True)
 
     df_info = _compute_informational_purchase_metrics(
@@ -2081,11 +2082,7 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
 
 def render_kpi_cards(filtered_customers, filtered_events, filtered_offers):
     """
-    상단 4개 KPI 카드 렌더링 (테두리·위치·크기 완전 통일):
-    1) 총 결제액
-    2) 총 지급 리워드
-    3) 결제 대비 리워드 비용률
-    4) 전체 진성 전환율(열람 → 완료 기준)
+    상단 4개 KPI 카드 렌더링
     """
     if filtered_events is not None and len(filtered_events) > 0:
         ev_series = _safe_series(filtered_events, "event", "")
@@ -2250,7 +2247,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     우상단: 개별 offer_id별 보상 비용·효율 버블 차트
     """
     st.subheader("비용·효율 버블 차트")
-    st.caption("X축: 달성 허들($)  |  Y축: 진성 완료율(%)  |  크기: 총 지급 리워드($)")
+    st.caption(r"X축: 달성 허들(\$)  |  Y축: 진성 완료율(%)  |  크기: 총 지급 리워드(\$)")
 
     df_id = _compute_offer_id_metrics(filtered_events, filtered_offers)
     if df_id.empty:
@@ -2326,7 +2323,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
 
 def render_tab1_insights(filtered_events, filtered_offers):
     """
-    1번 탭 맨 하단: 탭1 데이터 기준 수치 중심 핵심 인사이트 3칸(동일 크기·동일 위치·진성완료율 기준)
+    1번 탭 맨 하단: 탭1 데이터 기준 수치 중심 핵심 인사이트 3칸
     """
     st.divider()
     st.subheader("핵심 인사이트")
@@ -2487,9 +2484,7 @@ def _compute_segment_offer_breakdown(
     filtered_customers, filtered_events, filtered_offers, seg_col, ordered_vals
 ):
     """
-    필터링된 실제 데이터만을 바탕으로 세그먼트(income_tier 또는 age_group) × offer_type별
-    열람율(%), 진성 전환율(bogo/discount: 완료 전환율, informational: 열람 후 유효기간 내 결제 전환율),
-    세그먼트 평균 결제 금액(avg_tx)을 산출.
+    세그먼트(income_tier 또는 age_group) × offer_type별 열람율(%), 진성 전환율(%), 평균 결제 금액 산출.
     """
     ev = _prepare_joined_events(filtered_events, filtered_offers)
     if ev.empty or filtered_customers is None or len(filtered_customers) == 0:
@@ -2655,8 +2650,7 @@ def _build_2x2_mix_cards_data(
     filtered_offers, df_inc_bd, df_age_bd
 ):
     """
-    2x2 추천 오퍼 믹스 카드(고소득·중장년층 / 중산층·핵심전환층 / 저소득·청년층 / 미상·저활동군) 데이터를
-    실제 필터링된 데이터 지표 및 오퍼 조건과 연결해 생성.
+    2x2 추천 오퍼 믹스 카드 데이터 생성.
     """
     offers_safe = _ensure_offer_id_col(filtered_offers)
     diff_str = "미상"
@@ -2807,7 +2801,6 @@ def _build_2x2_mix_cards_data(
 def _render_card_mix_horizontal_bar(card):
     """
     카드 상단에 BOGO / Discount / Informational 추천 믹스(%) 가로 누적 막대그래프 렌더링.
-    비중 15% 이상은 막대 내부 밝은 글씨, 15% 미만은 막대 위(외부) 라벨로 분기 처리.
     """
     b_p = int(card["bogo_pct"])
     d_p = int(card["discount_pct"])
@@ -3098,7 +3091,7 @@ def _render_segment_grouped_chart(df_seg_breakdown, title_text, caption_text, x_
 def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_offers):
     """
     2번 탭:
-    1) 2x2 추천 오퍼 믹스 카드 (가로 누적 막대 % + 허들/기간/social/informational 가이드 + 카드별 상세 보기 드릴다운 토글)
+    1) 2x2 추천 오퍼 믹스 카드
     2) 소득구간별 진성완료율/열람율 (offer_type별)
     3) 연령·나이구간별 진성완료율/열람율 (offer_type별)
     """
