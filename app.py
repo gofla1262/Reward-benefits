@@ -671,9 +671,8 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
-            height: 3.6rem;
-            min-height: 3.6rem;
-            max-height: 3.6rem;
+            height: 4.5rem;
+            min-height: 4.5rem;
             box-sizing: border-box;
             display: flex;
             align-items: center;
@@ -3188,6 +3187,23 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
     )
 
 
+def _build_tab3_card_html(badge_text, title_text, items):
+    """줄바꿈/들여쓰기로 인한 마크다운 문단 개입 없이 탭3 카드 HTML 생성"""
+    item_rows_html = "".join(
+        f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
+        for tag, desc in items
+    )
+    return (
+        f'<div class="tab3-action-card">'
+        f'<div class="tab3-card-header">'
+        f'<span class="tab3-card-badge">{badge_text}</span>'
+        f'<div class="tab3-card-title">{title_text}</div>'
+        f"</div>"
+        f'<div class="tab3-card-body">{item_rows_html}</div>'
+        f"</div>"
+    )
+
+
 def render_tab3_action_cards():
     """3번 탭: 액션 성격별 맞춤형 항목 구성 카드 4종 + 차기 리워드 구성안 4종 + 접이식 추가 인사이트"""
     st.subheader("1) 핵심 실행 액션 (4가지)")
@@ -3275,25 +3291,11 @@ def render_tab3_action_cards():
         cols = st.columns(2, gap="large")
         for col_idx in range(2):
             card = action_cards[row_idx * 2 + col_idx]
-            item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
-                for tag, desc in card["items"]
+            card_html = _build_tab3_card_html(
+                f"ACTION {card['num']}", card["title"], card["items"]
             )
             with cols[col_idx]:
-                st.markdown(
-                    f"""
-                    <div class="tab3-action-card">
-                        <div class="tab3-card-header">
-                            <span class="tab3-card-badge">ACTION {card['num']}</span>
-                            <div class="tab3-card-title">{card['title']}</div>
-                        </div>
-                        <div class="tab3-card-body">
-                            {item_rows_html}
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+                st.markdown(card_html, unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
     st.divider()
@@ -3383,25 +3385,11 @@ def render_tab3_action_cards():
         cols = st.columns(2, gap="large")
         for col_idx in range(2):
             card = next_reward_cards[row_idx * 2 + col_idx]
-            item_rows_html = "\n".join(
-                f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
-                for tag, desc in card["items"]
+            card_html = _build_tab3_card_html(
+                f"OFFER {card['num']}", card["title"], card["items"]
             )
             with cols[col_idx]:
-                st.markdown(
-                    f"""
-                    <div class="tab3-action-card">
-                        <div class="tab3-card-header">
-                            <span class="tab3-card-badge">OFFER {card['num']}</span>
-                            <div class="tab3-card-title">{card['title']}</div>
-                        </div>
-                        <div class="tab3-card-body">
-                            {item_rows_html}
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+                st.markdown(card_html, unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
     with st.expander(
