@@ -78,7 +78,7 @@ TAB3_STEP_STYLES = {
 
 
 def _apply_executive_styles():
-    """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 및 고정 비율 캔버스 적용"""
+    """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 및 반응형 캔버스 적용"""
     st.markdown(
         f"""
         <style>
@@ -92,12 +92,6 @@ def _apply_executive_styles():
             background-color: #2B3044;
             color: #F1F5F9;
             font-family: {FONT_FAMILY_CSS};
-        }}
-
-        /* 좁은 모니터/태블릿에서도 레이아웃이 찌그러지지 않고 가로 스크롤로 고정 비율 유지 */
-        [data-testid="stAppViewContainer"],
-        section.main {{
-            overflow-x: auto !important;
         }}
 
         /* 아이콘 span은 Material 폰트를 유지해 글자(keyboard_double_arrow_right 등) 노출 방지 */
@@ -483,15 +477,26 @@ def _apply_executive_styles():
             border-color: #A6B0F0 !important;
         }}
 
-        /* 2560x1600 기준 비율을 모든 모니터·태블릿에서 동일하게 고정하는 캔버스 */
+        /* 반응형 메인 캔버스 */
         .block-container {{
-            width: 1440px !important;
-            min-width: 1440px !important;
-            max-width: 1440px !important;
-            margin: 0 auto !important;
+            width: 100%;
+            max-width: 100%;
             padding-top: 2.2rem;
             padding-bottom: 2.5rem;
-            box-sizing: border-box !important;
+            box-sizing: border-box;
+        }}
+
+        @media (max-width: 1024px) {{
+            [data-testid="stHorizontalBlock"] {{
+                flex-direction: column !important;
+                gap: 0.9rem !important;
+            }}
+
+            [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {{
+                width: 100% !important;
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+            }}
         }}
 
         .exec-header-sub {{
@@ -2226,12 +2231,12 @@ def render_offer_id_rate_chart(filtered_events, filtered_offers):
     )
 
     max_val = max(vw_rates + cv_rates) if (vw_rates or cv_rates) else 0.0
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=8, r=24, t=34, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=16, r=42, t=34, b=28))
     fig.update_layout(
         barmode="group",
         xaxis=dict(
             title="비율(%)",
-            range=[0, max(102.0, max_val * 1.06)] if max_val > 0 else [0, 102.0],
+            range=[0, max(108.0, max_val * 1.12)] if max_val > 0 else [0, 108.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
@@ -2261,7 +2266,7 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
         if sub.empty:
             continue
         paid_vals = pd.to_numeric(sub["지급리워드($)"], errors="coerce").fillna(0.0).tolist()
-        bubble_sizes = [max(float(v), 1200.0) / 380.0 for v in paid_vals]
+        bubble_sizes = [max(float(v), 1200.0) / 560.0 for v in paid_vals]
         prefix_lbl = OFFER_TYPE_PREFIX.get(ot, ot)
 
         fig.add_trace(
@@ -2272,11 +2277,11 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
                 name=prefix_lbl,
                 text=sub["축약명"].astype(str).tolist(),
                 textposition="top center",
-                textfont=dict(family=FONT_FAMILY_PLOTLY, size=10, color="#FFFFFF"),
+                textfont=dict(family=FONT_FAMILY_PLOTLY, size=9.5, color="#FFFFFF"),
                 marker=dict(
                     size=bubble_sizes,
                     sizemode="diameter",
-                    sizemin=10,
+                    sizemin=8,
                     color=OFFER_TYPE_COLORS.get(ot, "#6B74AA"),
                     opacity=0.84,
                     line=dict(color="#2D3348", width=1.5),
@@ -2300,18 +2305,18 @@ def render_reward_cost_bubble_chart(filtered_events, filtered_offers):
     max_diff = pd.to_numeric(df_id["difficulty"], errors="coerce").fillna(0.0).max()
     max_cv = pd.to_numeric(df_id["진성완료율(%)"], errors="coerce").fillna(0.0).max()
 
-    fig = _style_plotly_fig(fig, height=430, margin=dict(l=20, r=24, t=38, b=28))
+    fig = _style_plotly_fig(fig, height=430, margin=dict(l=24, r=28, t=42, b=32))
     fig.update_layout(
         xaxis=dict(
             title="달성 허들($)",
-            range=[-1.5, max(24.0, float(max_diff) * 1.18)] if pd.notna(max_diff) else [0, 24.0],
+            range=[-2.0, max(25.0, float(max_diff) * 1.22)] if pd.notna(max_diff) else [-2.0, 25.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
         ),
         yaxis=dict(
             title="진성 완료율(%)",
-            range=[0, max(75.0, float(max_cv) * 1.25)] if pd.notna(max_cv) else [0, 75.0],
+            range=[0, max(82.0, float(max_cv) * 1.32)] if pd.notna(max_cv) else [0, 82.0],
             showgrid=True,
             gridcolor="#4A5273",
             zeroline=False,
