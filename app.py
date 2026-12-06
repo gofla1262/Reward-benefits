@@ -628,19 +628,21 @@ def _apply_executive_styles():
             border-radius: 10px;
         }}
 
+        /* 탭1 하단 좌·우 차트 상단 기준 정렬 통일 */
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] {{
-            align-items: stretch;
+            align-items: flex-start !important;
         }}
 
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div {{
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            height: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
         }}
 
         .tab1-chart-head {{
-            min-height: 4.5rem;
+            min-height: 0 !important;
+            margin-bottom: 0.35rem;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -656,6 +658,23 @@ def _apply_executive_styles():
             margin: 0;
             padding: 0;
             line-height: 1.35;
+        }}
+
+        /* 탭2 2x2 카드 행 높이 및 상단 정렬 통일 */
+        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) {{
+            align-items: stretch !important;
+        }}
+
+        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] {{
+            display: flex !important;
+            flex-direction: column !important;
+        }}
+
+        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] > div,
+        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] {{
+            flex: 1 1 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
         }}
 
         .tab1-compact-gap {{
