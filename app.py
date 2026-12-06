@@ -52,27 +52,27 @@ OFFER_TYPE_COLORS = {
     "informational": "#8B94B8",
 }
 
-# 01 -> 04 순서대로 연한 색에서 진한 색으로 점진 적용되는 차분한 인디고-슬레이트 단계 팔레트
+# 01 -> 04 순서대로 연한 색에서 진한 색으로 단계 차이가 명확히 드러나는 인디고-슬레이트 팔레트
 TAB3_STEP_STYLES = {
     "01": {
-        "top_border": "#8896C4",
-        "badge_bg": "#363E59",
-        "badge_border": "#8896C4",
+        "top_border": "#A2B0E0",
+        "badge_bg": "#454F73",
+        "badge_border": "#A2B0E0",
     },
     "02": {
-        "top_border": "#7280B5",
-        "badge_bg": "#313852",
-        "badge_border": "#7280B5",
+        "top_border": "#7E8EC8",
+        "badge_bg": "#384163",
+        "badge_border": "#7E8EC8",
     },
     "03": {
-        "top_border": "#5D6AA3",
-        "badge_bg": "#2B3149",
-        "badge_border": "#5D6AA3",
+        "top_border": "#5D6CB0",
+        "badge_bg": "#2B324E",
+        "badge_border": "#5D6CB0",
     },
     "04": {
-        "top_border": "#48548C",
-        "badge_bg": "#24293E",
-        "badge_border": "#48548C",
+        "top_border": "#3E4B94",
+        "badge_bg": "#1F243B",
+        "badge_border": "#5766B8",
     },
 }
 
@@ -688,7 +688,7 @@ def _apply_executive_styles():
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
-            border-top: 3px solid #6B74AA;
+            border-top: 4px solid #6B74AA;
             border-radius: 10px;
             padding: 18px 20px;
             display: flex;
