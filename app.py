@@ -653,6 +653,10 @@ def _apply_executive_styles():
             min-width: 0 !important;
         }}
 
+        .tab3-action-row [data-testid="stMarkdownContainer"] p {{
+            margin-bottom: 0 !important;
+        }}
+
         .tab3-action-card {{
             flex: 1;
             width: 100%;
@@ -671,8 +675,8 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
-            height: 4.5rem;
-            min-height: 4.5rem;
+            height: 68px;
+            min-height: 68px;
             box-sizing: border-box;
             display: flex;
             align-items: center;
@@ -710,7 +714,7 @@ def _apply_executive_styles():
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 8px;
             min-width: 0;
         }}
