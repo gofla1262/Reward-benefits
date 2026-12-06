@@ -52,6 +52,30 @@ OFFER_TYPE_COLORS = {
     "informational": "#8B94B8",
 }
 
+# 01 -> 04 순서대로 연한 색에서 진한 색으로 점진 적용되는 차분한 인디고-슬레이트 단계 팔레트
+TAB3_STEP_STYLES = {
+    "01": {
+        "top_border": "#8896C4",
+        "badge_bg": "#363E59",
+        "badge_border": "#8896C4",
+    },
+    "02": {
+        "top_border": "#7280B5",
+        "badge_bg": "#313852",
+        "badge_border": "#7280B5",
+    },
+    "03": {
+        "top_border": "#5D6AA3",
+        "badge_bg": "#2B3149",
+        "badge_border": "#5D6AA3",
+    },
+    "04": {
+        "top_border": "#48548C",
+        "badge_bg": "#24293E",
+        "badge_border": "#48548C",
+    },
+}
+
 
 def _apply_executive_styles():
     """인디고-슬레이트 테마, 아이콘 폰트 보호, 사이드바/탭/업로더 스타일 적용"""
@@ -3195,16 +3219,17 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
     )
 
 
-def _build_tab3_card_html(badge_text, title_text, items):
-    """줄바꿈/들여쓰기로 인한 마크다운 문단 개입 없이 탭3 카드 HTML 생성"""
+def _build_tab3_card_html(badge_text, title_text, items, step_key="01"):
+    """줄바꿈/들여쓰기로 인한 마크다운 문단 개입 없이 01->04 단계별 색상이 반영된 탭3 카드 HTML 생성"""
+    step_style = TAB3_STEP_STYLES.get(step_key, TAB3_STEP_STYLES["01"])
     item_rows_html = "".join(
         f'<div class="tab3-item-row"><span class="tab3-item-tag">{tag}</span> {desc}</div>'
         for tag, desc in items
     )
     return (
-        f'<div class="tab3-action-card">'
+        f'<div class="tab3-action-card" style="border-top-color: {step_style["top_border"]};">'
         f'<div class="tab3-card-header">'
-        f'<span class="tab3-card-badge">{badge_text}</span>'
+        f'<span class="tab3-card-badge" style="background-color: {step_style["badge_bg"]}; border-color: {step_style["badge_border"]};">{badge_text}</span>'
         f'<div class="tab3-card-title">{title_text}</div>'
         f"</div>"
         f'<div class="tab3-card-body">{item_rows_html}</div>'
@@ -3300,7 +3325,10 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = action_cards[row_idx * 2 + col_idx]
             card_html = _build_tab3_card_html(
-                f"ACTION {card['num']}", card["title"], card["items"]
+                f"ACTION {card['num']}",
+                card["title"],
+                card["items"],
+                step_key=card["num"],
             )
             with cols[col_idx]:
                 st.markdown(card_html, unsafe_allow_html=True)
@@ -3394,7 +3422,10 @@ def render_tab3_action_cards():
         for col_idx in range(2):
             card = next_reward_cards[row_idx * 2 + col_idx]
             card_html = _build_tab3_card_html(
-                f"OFFER {card['num']}", card["title"], card["items"]
+                f"OFFER {card['num']}",
+                card["title"],
+                card["items"],
+                step_key=card["num"],
             )
             with cols[col_idx]:
                 st.markdown(card_html, unsafe_allow_html=True)
