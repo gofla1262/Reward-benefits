@@ -184,7 +184,7 @@ def _apply_executive_styles():
         section[data-testid="stSidebar"] h4 {{
             margin-top: 0.1rem !important;
             margin-bottom: 0.15rem !important;
-            font-size: 0.92rem !important;
+            font-size: 0.85rem !important;
         }}
 
         .stApp [data-testid="stSidebar"] label,
@@ -193,10 +193,10 @@ def _apply_executive_styles():
         .stApp [data-testid="stSidebar"] .stMarkdown h4,
         .stApp [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
             color: #D6DCEB !important;
-            font-size: 0.82rem !important;
+            font-size: 0.77rem !important;
         }}
 
-        /* 데이터 소스 안내 박스 (글자 크기 0.82rem 및 패딩/최소 높이 축소) */
+        /* 데이터 소스 안내 박스 (글자 크기 0.78rem 및 패딩/최소 높이 축소) */
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
         .stApp [data-testid="stSidebar"] .stAlert {{
             background-color: #31374F !important;
@@ -219,21 +219,23 @@ def _apply_executive_styles():
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] div {{
             color: #E6EBF5 !important;
             background-color: transparent !important;
-            font-size: 0.82rem !important;
+            font-size: 0.78rem !important;
             line-height: 1.3 !important;
         }}
 
-        /* 전체 필터 초기화 버튼 (높이·패딩 축소 및 보조 위계 조정) */
-        .stApp [data-testid="stSidebar"] .stButton > button {{
+        /* 전체 필터 초기화 버튼 (글자 크기 0.76rem, 높이·패딩 축소 및 보조 위계 조정) */
+        .stApp [data-testid="stSidebar"] .stButton > button,
+        .stApp [data-testid="stSidebar"] .stButton > button p,
+        .stApp [data-testid="stSidebar"] .stButton > button span {{
             background-color: #2E344B !important;
             background: #2E344B !important;
             color: #D8DFEE !important;
             border: 1px solid #4A5273 !important;
             border-radius: 7px !important;
             font-weight: 500 !important;
-            font-size: 0.82rem !important;
-            min-height: 30px !important;
-            padding: 4px 10px !important;
+            font-size: 0.76rem !important;
+            min-height: 28px !important;
+            padding: 3px 9px !important;
         }}
 
         .stApp [data-testid="stSidebar"] .stButton > button:hover {{
@@ -271,7 +273,7 @@ def _apply_executive_styles():
 
         section[data-testid="stSidebar"] [data-baseweb="select"] input {{
             background-color: transparent !important;
-            font-size: 0.78rem !important;
+            font-size: 0.75rem !important;
         }}
 
         /* 사이드바 멀티셀렉트 태그 블록 패딩·높이·여백 컴팩트화 */
@@ -331,7 +333,7 @@ def _apply_executive_styles():
         section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stTickBarMax"],
         section[data-testid="stSidebar"] [data-testid="stSlider"] div[data-testid="stThumbValue"] {{
             color: #9DA7C9 !important;
-            font-size: 0.76rem !important;
+            font-size: 0.74rem !important;
         }}
 
         section[data-testid="stSidebar"] [data-testid="stSlider"] div[role="slider"] {{
