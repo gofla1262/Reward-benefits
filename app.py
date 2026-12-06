@@ -1925,7 +1925,7 @@ def _compute_informational_purchase_metrics(filtered_events, filtered_offers):
             if pd.notna(r["channels_str"]) and str(r["channels_str"]).strip() != ""
             else "-"
         )
-        short_name = f"Info-{idx + 1} ({dur_days}일={dur_hours}h)"
+        short_name = f"Info-{idx + 1}"
 
         rec_c = int(rec_series.get(oid, 0))
         if len(views_df) > 0 and "offer_id" in views_df.columns:
