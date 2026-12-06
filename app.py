@@ -199,7 +199,7 @@ def _apply_executive_styles():
             line-height: 1.3 !important;
         }}
 
-        /* 데이터 소스 안내 박스 (12px 수준 축소 및 패딩/최소 높이 조정) */
+        /* 데이터 소스 안내 박스 (12px 수준 축소 및 패딩/최소 높이 조정 · 가운데 정렬) */
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
         .stApp [data-testid="stSidebar"] .stAlert,
         .stApp [data-testid="stSidebar"] [data-testid="stNotification"] {{
@@ -208,6 +208,8 @@ def _apply_executive_styles():
             border-radius: 7px !important;
             padding: 5px 8px !important;
             min-height: 0 !important;
+            text-align: center !important;
+            justify-content: center !important;
         }}
 
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] > div,
@@ -216,12 +218,19 @@ def _apply_executive_styles():
             padding: 0 !important;
             min-height: 0 !important;
             gap: 5px !important;
+            width: 100% !important;
+            text-align: center !important;
+            justify-content: center !important;
         }}
 
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] *,
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] p,
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] span,
         .stApp [data-testid="stSidebar"] [data-testid="stAlert"] div,
+        .stApp [data-testid="stSidebar"] .stAlert *,
+        .stApp [data-testid="stSidebar"] .stAlert p,
+        .stApp [data-testid="stSidebar"] .stAlert span,
+        .stApp [data-testid="stSidebar"] .stAlert div,
         .stApp [data-testid="stSidebar"] [data-testid="stNotification"] *,
         .stApp [data-testid="stSidebar"] [data-testid="stNotification"] p,
         .stApp [data-testid="stSidebar"] [data-testid="stNotification"] span,
@@ -230,6 +239,8 @@ def _apply_executive_styles():
             background-color: transparent !important;
             font-size: 12px !important;
             line-height: 1.25 !important;
+            text-align: center !important;
+            justify-content: center !important;
         }}
 
         /* 전체 필터 초기화 버튼 (12px 수준 축소 및 높이·패딩 조정) */
@@ -660,7 +671,10 @@ def _apply_executive_styles():
         }}
 
         .tab3-card-header {{
-            min-height: 3.1rem;
+            height: 3.6rem;
+            min-height: 3.6rem;
+            max-height: 3.6rem;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             gap: 10px;
