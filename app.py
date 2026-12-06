@@ -2443,12 +2443,12 @@ def render_tab1_insights(filtered_events, filtered_offers):
             <div class="tab1-insight-box">
                 <div class="tab1-insight-kicker">채널 조합 진성완료 효율</div>
                 <div class="tab1-insight-num-row">
-                    <span class="tab1-insight-num-primary">발송대비 진성완료율 {best_ch['genuine_sent_rate']:.1f}%</span>
+                    <span class="tab1-insight-num-primary">발송 대비 진성완료율 {best_ch['genuine_sent_rate']:.1f}%</span>
                     <span class="tab1-insight-num-secondary">social 열람율 {soc_vw_rate:.1f}%</span>
                 </div>
                 <div class="tab1-insight-desc">
                     최고 조합 <b>{best_ch['channels_str']}</b><br>
-                    social 그룹 발송대비 진성완료율 <b>{soc_genuine_sent_rate:.1f}%</b>
+                    social 그룹 발송 대비 진성완료율 <b>{soc_genuine_sent_rate:.1f}%</b>
                 </div>
             </div>
             """,
