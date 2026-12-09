@@ -563,35 +563,10 @@ def _apply_executive_styles():
             text-overflow: ellipsis;
         }}
 
-        /* 탭1 하단 인사이트 3개 카드 높이 및 기준선 완전 통일 */
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] {{
-            align-items: stretch !important;
-        }}
-
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex !important;
-            flex-direction: column !important;
-            min-width: 0 !important;
-        }}
-
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
-        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div > div,
-        .tab1-insight-row [data-testid="stVerticalBlock"],
-        .tab1-insight-row [data-testid="stMarkdownContainer"] {{
-            flex: 1 1 auto !important;
-            height: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            width: 100% !important;
-            min-width: 0 !important;
-        }}
-
+        /* 탭1 하단 인사이트 고정 높이 185px */
         .tab1-insight-box {{
-            flex: 1 1 auto;
             width: 100%;
-            min-height: 158px;
-            height: 100%;
+            height: 185px;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -602,6 +577,7 @@ def _apply_executive_styles():
             justify-content: space-between;
             gap: 6px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+            overflow: hidden;
             overflow-wrap: break-word;
             word-break: keep-all;
         }}
@@ -637,7 +613,6 @@ def _apply_executive_styles():
         }}
 
         .tab1-insight-desc {{
-            margin-top: auto;
             font-size: 0.84rem;
             line-height: 1.42;
             color: #E2E8F0;
@@ -687,46 +662,6 @@ def _apply_executive_styles():
             margin: 0;
             padding: 0;
             line-height: 1.35;
-        }}
-
-        /* 탭2 2x2 카드 같은 행 좌·우 카드 외곽선 아랫변과 버튼 위치 통일 */
-        .tab2-mix-row {{
-            margin-bottom: 1rem;
-        }}
-
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] {{
-            align-items: stretch !important;
-        }}
-
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex !important;
-            flex-direction: column !important;
-            min-width: 0 !important;
-        }}
-
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"],
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > div > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] {{
-            flex: 1 1 auto !important;
-            height: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            min-width: 0 !important;
-        }}
-
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {{
-            margin-top: 0 !important;
-            padding-bottom: 0.35rem !important;
-        }}
-
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stButton"] {{
-            margin-top: auto !important;
-            width: 100% !important;
         }}
 
         .tab1-compact-gap {{
@@ -2501,7 +2436,6 @@ def render_tab1_insights(filtered_events, filtered_offers):
         info_secondary = "평균 결제 $0.00"
         info_desc = "선택된 필터 조건에서 <b>informational</b> 열람 결제 데이터 없음"
 
-    st.markdown('<div class="tab1-insight-row">', unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3, gap="medium")
 
     with c1:
@@ -2554,8 +2488,6 @@ def render_tab1_insights(filtered_events, filtered_offers):
             """,
             unsafe_allow_html=True,
         )
-
-    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def _format_segment_display_label(seg_val):
@@ -3216,7 +3148,6 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
 
         for row_idx in range(2):
             row_cards = [cards_data[row_idx * 2], cards_data[row_idx * 2 + 1]]
-            st.markdown('<div class="tab2-mix-row">', unsafe_allow_html=True)
             row_cols = st.columns(2, gap="large")
             for col_idx, c in enumerate(row_cards):
                 is_open = st.session_state["tab2_active_drilldown_card_id"] == c["card_id"]
@@ -3224,7 +3155,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                     with st.container(border=True):
                         st.markdown(
                             f"""
-                            <div style="margin:0; padding:0;">
+                            <div style="height:54px; overflow:hidden; margin:0; padding:0;">
                                 <h3 style="margin:0 0 2px 0; padding:0; line-height:1.25;">{c['title']}</h3>
                                 <div style="margin:0; padding:0; font-size:0.86rem; color:#C4CAE0; line-height:1.3;">{c['subtitle']}</div>
                             </div>
@@ -3234,17 +3165,21 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                         _render_card_mix_horizontal_bar(c)
                         st.markdown(
                             f"""
-                            <div style="margin:0 0 4px 0; padding:0; font-size:0.95rem; line-height:1.35;">
-                                <strong>추천 믹스:</strong> BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%
+                            <div style="height:150px; overflow:hidden; margin:0 0 6px 0; padding:0; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div>
+                                    <div style="margin:0 0 4px 0; padding:0; font-size:0.95rem; line-height:1.35;">
+                                        <strong>추천 믹스:</strong> BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%
+                                    </div>
+                                    <ul style="margin:0; padding-left:1.15rem; line-height:1.32;">
+                                        <li style="margin:0 0 2px 0; padding:0;">{c['hurdle_guide']}</li>
+                                        <li style="margin:0; padding:0;">{c['channel_guide']}</li>
+                                    </ul>
+                                </div>
+                                <div style="font-size:0.8rem; color:#9DA7C9; line-height:1.25;">{c['basis_note']}</div>
                             </div>
-                            <ul style="margin:0; padding-left:1.15rem; line-height:1.32;">
-                                <li style="margin:0 0 2px 0; padding:0;">{c['hurdle_guide']}</li>
-                                <li style="margin:0; padding:0;">{c['channel_guide']}</li>
-                            </ul>
                             """,
                             unsafe_allow_html=True,
                         )
-                        st.caption(c["basis_note"])
                         btn_label = "상세 닫기" if is_open else "상세 보기"
                         if st.button(
                             btn_label,
@@ -3257,7 +3192,6 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                             else:
                                 st.session_state["tab2_active_drilldown_card_id"] = c["card_id"]
                             st.rerun()
-            st.markdown("</div>", unsafe_allow_html=True)
 
             active_in_row = next(
                 (
