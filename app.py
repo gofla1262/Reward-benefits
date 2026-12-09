@@ -592,9 +592,9 @@ def _apply_executive_styles():
 
         .tab1-insight-num-row {{
             display: flex;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 6px 10px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
             line-height: 1.2;
         }}
 
