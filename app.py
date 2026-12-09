@@ -2860,7 +2860,7 @@ def _render_card_mix_horizontal_bar(card):
             )
         cum_x += pct_val
 
-    fig = _style_plotly_fig(fig, height=74, margin=dict(l=4, r=4, t=12, b=2))
+    fig = _style_plotly_fig(fig, height=82, margin=dict(l=4, r=4, t=22, b=2))
     fig.update_layout(
         barmode="stack",
         paper_bgcolor="rgba(0,0,0,0)",
