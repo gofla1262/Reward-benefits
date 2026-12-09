@@ -563,17 +563,32 @@ def _apply_executive_styles():
             text-overflow: ellipsis;
         }}
 
+        /* 탭1 하단 인사이트 글자 넘침 방지 및 균일 높이 유지 */
         .tab1-insight-row > div[data-testid="stHorizontalBlock"] {{
-            align-items: stretch;
+            align-items: stretch !important;
         }}
 
         .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex;
+            display: flex !important;
+            flex-direction: column !important;
+            min-width: 0 !important;
+        }}
+
+        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
+        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
+        .tab1-insight-row [data-testid="stMarkdownContainer"] {{
+            flex: 1 1 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            min-width: 0 !important;
         }}
 
         .tab1-insight-box {{
+            flex: 1 1 auto;
             width: 100%;
-            height: 158px;
+            min-height: 158px;
+            height: auto;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -582,7 +597,10 @@ def _apply_executive_styles():
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 6px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+            overflow-wrap: break-word;
+            word-break: keep-all;
         }}
 
         .tab1-insight-kicker {{
@@ -597,19 +615,19 @@ def _apply_executive_styles():
             display: flex;
             align-items: baseline;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 6px 10px;
             line-height: 1.2;
         }}
 
         .tab1-insight-num-primary {{
-            font-size: 1.42rem;
+            font-size: 1.32rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.15;
+            line-height: 1.2;
         }}
 
         .tab1-insight-num-secondary {{
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             font-weight: 700;
             color: #9DA6E0;
             line-height: 1.2;
@@ -620,6 +638,7 @@ def _apply_executive_styles():
             line-height: 1.42;
             color: #E2E8F0;
             word-break: keep-all;
+            overflow-wrap: break-word;
         }}
 
         div[data-testid="stVerticalBlockBorderWrapper"] {{
@@ -666,7 +685,7 @@ def _apply_executive_styles():
             line-height: 1.35;
         }}
 
-        /* 탭2 2x2 카드 전체 높이(아랫변) 및 버튼 하단 정렬 통일 */
+        /* 탭2 2x2 카드 같은 행 좌·우 카드 외곽선 아랫변과 버튼 위치 통일 */
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch !important;
         }}
@@ -674,27 +693,30 @@ def _apply_executive_styles():
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
             display: flex !important;
             flex-direction: column !important;
+            min-width: 0 !important;
         }}
 
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] {{
-            flex: 1 1 auto !important;
-            height: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-        }}
-
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"],
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div,
-        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] {{
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] {{
             flex: 1 1 auto !important;
             height: 100% !important;
             display: flex !important;
             flex-direction: column !important;
+            min-width: 0 !important;
         }}
 
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {{
             margin-top: auto !important;
-            padding-bottom: 0.4rem !important;
+            padding-bottom: 0.35rem !important;
+        }}
+
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stButton"] {{
+            margin-top: auto !important;
+            width: 100% !important;
         }}
 
         .tab1-compact-gap {{
