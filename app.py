@@ -563,7 +563,7 @@ def _apply_executive_styles():
             text-overflow: ellipsis;
         }}
 
-        /* 탭1 하단 인사이트 글자 넘침 방지 및 균일 높이 유지 */
+        /* 탭1 하단 인사이트 3개 카드 높이 및 기준선 완전 통일 */
         .tab1-insight-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch !important;
         }}
@@ -576,8 +576,11 @@ def _apply_executive_styles():
 
         .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
         .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
+        .tab1-insight-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div > div,
+        .tab1-insight-row [data-testid="stVerticalBlock"],
         .tab1-insight-row [data-testid="stMarkdownContainer"] {{
             flex: 1 1 auto !important;
+            height: 100% !important;
             display: flex !important;
             flex-direction: column !important;
             width: 100% !important;
@@ -588,7 +591,7 @@ def _apply_executive_styles():
             flex: 1 1 auto;
             width: 100%;
             min-height: 158px;
-            height: auto;
+            height: 100%;
             box-sizing: border-box;
             background-color: #373E57;
             border: 1px solid #4A5273;
@@ -634,6 +637,7 @@ def _apply_executive_styles():
         }}
 
         .tab1-insight-desc {{
+            margin-top: auto;
             font-size: 0.84rem;
             line-height: 1.42;
             color: #E2E8F0;
@@ -686,6 +690,10 @@ def _apply_executive_styles():
         }}
 
         /* 탭2 2x2 카드 같은 행 좌·우 카드 외곽선 아랫변과 버튼 위치 통일 */
+        .tab2-mix-row {{
+            margin-bottom: 1rem;
+        }}
+
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch !important;
         }}
@@ -698,9 +706,11 @@ def _apply_executive_styles():
 
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div > div > div,
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"],
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div,
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > div > div,
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] {{
             flex: 1 1 auto !important;
             height: 100% !important;
@@ -710,7 +720,7 @@ def _apply_executive_styles():
         }}
 
         .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {{
-            margin-top: auto !important;
+            margin-top: 0 !important;
             padding-bottom: 0.35rem !important;
         }}
 
