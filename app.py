@@ -486,7 +486,7 @@ def _apply_executive_styles():
             box-sizing: border-box;
         }}
 
-        @media (max-width: 1024px) {{
+        @media (max-width: 767px) {{
             [data-testid="stHorizontalBlock"] {{
                 flex-direction: column !important;
                 gap: 0.9rem !important;
@@ -628,7 +628,7 @@ def _apply_executive_styles():
             border-radius: 10px;
         }}
 
-        /* 탭1 하단 좌·우 차트 상단 기준 정렬 통일 */
+        /* 탭1 하단 좌·우 차트 상단 기준선 고정 */
         .tab1-bottom-row > div[data-testid="stHorizontalBlock"] {{
             align-items: flex-start !important;
         }}
@@ -641,40 +641,60 @@ def _apply_executive_styles():
         }}
 
         .tab1-chart-head {{
-            min-height: 0 !important;
+            min-height: 4.9rem !important;
             margin-bottom: 0.35rem;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }}
 
-        .tab1-chart-head h3 {{
+        .tab1-chart-head .tab1-head-title {{
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #F1F5F9;
             margin: 0 0 0.25rem 0;
             padding: 0;
-            line-height: 1.3;
+            line-height: 1.28;
         }}
 
-        .tab1-chart-head [data-testid="stCaptionContainer"] {{
+        .tab1-chart-head .tab1-head-sub {{
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #C4CAE0;
             margin: 0;
             padding: 0;
             line-height: 1.35;
         }}
 
-        /* 탭2 2x2 카드 행 높이 및 상단 정렬 통일 */
-        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) {{
+        /* 탭2 2x2 카드 전체 높이(아랫변) 및 버튼 하단 정렬 통일 */
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] {{
             align-items: stretch !important;
         }}
 
-        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] {{
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
             display: flex !important;
             flex-direction: column !important;
         }}
 
-        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] > div,
-        div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]) > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] {{
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] {{
             flex: 1 1 auto !important;
+            height: 100% !important;
             display: flex !important;
             flex-direction: column !important;
+        }}
+
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div,
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] {{
+            flex: 1 1 auto !important;
+            height: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }}
+
+        .tab2-mix-row > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {{
+            margin-top: auto !important;
+            padding-bottom: 0.4rem !important;
         }}
 
         .tab1-compact-gap {{
@@ -1791,10 +1811,15 @@ def _compute_channel_sent_conversion_rates(filtered_events, filtered_offers):
 
 def render_channel_avg_rate_chart(filtered_events, filtered_offers):
     """채널 조합(channels_str)별 합계 기준 발송 대비 완료율 가로 막대 차트"""
-    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
-    st.subheader("채널 조합별 합계 기준 발송 대비 완료율")
-    st.caption("기준: (진성완료 합계 ÷ 발송 합계) × 100 · BOGO·Discount 완료 대상 집계")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="tab1-chart-head">
+            <div class="tab1-head-title">채널 조합별 합계 기준 발송 대비 완료율</div>
+            <div class="tab1-head-sub">기준: (진성완료 합계 ÷ 발송 합계) × 100 · BOGO·Discount 완료 대상 집계</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     df_ch, df_offers_rate = _compute_channel_sent_conversion_rates(
         filtered_events, filtered_offers
@@ -2007,10 +2032,15 @@ def render_informational_purchase_chart(filtered_events, filtered_offers):
     """
     informational 오퍼(2종) 열람 후 유효기간 내 구매 전환율(%) 막대 + 평균 결제 금액($) 꺾은선 차트
     """
-    st.markdown('<div class="tab1-chart-head">', unsafe_allow_html=True)
-    st.subheader("informational 오퍼 기간 내 구매 전환·평균 결제")
-    st.caption(r"좌축: 열람 후 구매 전환율(%) | 우축: 기간 내 평균 결제 금액(\$)")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="tab1-chart-head">
+            <div class="tab1-head-title">informational 오퍼 기간 내 구매 전환·평균 결제</div>
+            <div class="tab1-head-sub">좌축: 열람 후 구매 전환율(%) | 우축: 기간 내 평균 결제 금액($)</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     df_info = _compute_informational_purchase_metrics(
         filtered_events, filtered_offers
@@ -3154,6 +3184,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
 
         for row_idx in range(2):
             row_cards = [cards_data[row_idx * 2], cards_data[row_idx * 2 + 1]]
+            st.markdown('<div class="tab2-mix-row">', unsafe_allow_html=True)
             row_cols = st.columns(2, gap="large")
             for col_idx, c in enumerate(row_cards):
                 is_open = st.session_state["tab2_active_drilldown_card_id"] == c["card_id"]
@@ -3194,6 +3225,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                             else:
                                 st.session_state["tab2_active_drilldown_card_id"] = c["card_id"]
                             st.rerun()
+            st.markdown("</div>", unsafe_allow_html=True)
 
             active_in_row = next(
                 (
