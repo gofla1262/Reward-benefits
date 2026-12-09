@@ -2816,61 +2816,59 @@ def _build_2x2_mix_cards_data(
     ]
 
 
-def _render_card_mix_horizontal_bar(card):
+def _render_card_mix_and_copy_block(card):
     """
-    카드 상단에 BOGO / Discount / Informational 추천 믹스(%) 가로 누적 막대그래프 렌더링.
+    카드 중앙 영역에 누적 믹스 바 + 추천 믹스/불릿 2줄/기준 문구를 한 덩어리로 배치해
+    제목과 상세 보기 버튼 사이에서 수직 중앙 정렬이 되도록 렌더링.
     """
     b_p = int(card["bogo_pct"])
     d_p = int(card["discount_pct"])
     i_p = int(card["info_pct"])
 
-    fig = go.Figure()
-
     segments = [
-        ("BOGO", b_p, OFFER_TYPE_COLORS["bogo"], f"BOGO {b_p}%"),
-        ("Discount", d_p, OFFER_TYPE_COLORS["discount"], f"Discount {d_p}%"),
-        ("Informational", i_p, OFFER_TYPE_COLORS["informational"], f"Info {i_p}%"),
+        (b_p, OFFER_TYPE_COLORS["bogo"], f"BOGO {b_p}%"),
+        (d_p, OFFER_TYPE_COLORS["discount"], f"Discount {d_p}%"),
+        (i_p, OFFER_TYPE_COLORS["informational"], f"Info {i_p}%"),
     ]
 
-    cum_x = 0
-    for seg_name, pct_val, color_hex, label_txt in segments:
-        is_inside = pct_val >= 15
-        fig.add_trace(
-            go.Bar(
-                y=["추천 믹스"],
-                x=[pct_val],
-                name=seg_name,
-                orientation="h",
-                marker_color=color_hex,
-                text=[label_txt if is_inside else ""],
-                textposition="inside",
-                insidetextanchor="middle",
-                textfont=dict(family=FONT_FAMILY_PLOTLY, color="#FFFFFF", size=11),
-                hovertemplate=f"{seg_name}: {pct_val}%<extra></extra>",
-            )
+    bar_parts_html = []
+    for pct_val, color_hex, label_txt in segments:
+        if pct_val <= 0:
+            continue
+        font_sz = "0.7rem" if pct_val < 12 else "0.76rem"
+        bar_parts_html.append(
+            f'<div style="width:{pct_val}%; height:100%; background-color:{color_hex}; '
+            f'display:flex; align-items:center; justify-content:center; '
+            f'color:#FFFFFF; font-size:{font_sz}; font-weight:700; '
+            f'white-space:nowrap; overflow:hidden; padding:0 2px; box-sizing:border-box;">'
+            f'{label_txt}</div>'
         )
-        if not is_inside and pct_val > 0:
-            fig.add_annotation(
-                x=cum_x + (pct_val / 2.0),
-                y="추천 믹스",
-                yshift=20,
-                text=label_txt,
-                showarrow=False,
-                font=dict(family=FONT_FAMILY_PLOTLY, color="#F1F5F9", size=10),
-            )
-        cum_x += pct_val
 
-    fig = _style_plotly_fig(fig, height=82, margin=dict(l=4, r=4, t=22, b=2))
-    fig.update_layout(
-        barmode="stack",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        showlegend=False,
-        xaxis=dict(range=[0, 100], visible=False),
-        yaxis=dict(visible=False),
+    bar_html = (
+        f'<div style="width:100%; height:44px; border-radius:4px; overflow:hidden; '
+        f'display:flex; align-items:stretch; background-color:#2D3348;">'
+        f'{"".join(bar_parts_html)}'
+        f'</div>'
     )
 
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.markdown(
+        f"""
+        <div style="height:212px; overflow:hidden; margin:0 0 8px 0; padding:0; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+            {bar_html}
+            <div>
+                <div style="margin:0 0 5px 0; padding:0; font-size:0.95rem; line-height:1.35;">
+                    <strong>추천 믹스:</strong> BOGO {b_p}% · Discount {d_p}% · Informational {i_p}%
+                </div>
+                <ul style="margin:0; padding-left:1.15rem; line-height:1.36;">
+                    <li style="margin:0 0 3px 0; padding:0;">{card['hurdle_guide']}</li>
+                    <li style="margin:0; padding:0;">{card['channel_guide']}</li>
+                </ul>
+            </div>
+            <div style="font-size:0.8rem; color:#9DA7C9; line-height:1.25;">{card['basis_note']}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def _render_card_drilldown_panel(selected_card, filtered_customers, filtered_events, filtered_offers):
@@ -3162,24 +3160,7 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                             """,
                             unsafe_allow_html=True,
                         )
-                        _render_card_mix_horizontal_bar(c)
-                        st.markdown(
-                            f"""
-                            <div style="height:150px; overflow:hidden; margin:0 0 6px 0; padding:0; display:flex; flex-direction:column; justify-content:center; gap:10px;">
-                                <div>
-                                    <div style="margin:0 0 5px 0; padding:0; font-size:0.95rem; line-height:1.35;">
-                                        <strong>추천 믹스:</strong> BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%
-                                    </div>
-                                    <ul style="margin:0; padding-left:1.15rem; line-height:1.36;">
-                                        <li style="margin:0 0 3px 0; padding:0;">{c['hurdle_guide']}</li>
-                                        <li style="margin:0; padding:0;">{c['channel_guide']}</li>
-                                    </ul>
-                                </div>
-                                <div style="font-size:0.8rem; color:#9DA7C9; line-height:1.25;">{c['basis_note']}</div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
+                        _render_card_mix_and_copy_block(c)
                         btn_label = "상세 닫기" if is_open else "상세 보기"
                         if st.button(
                             btn_label,
