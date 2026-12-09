@@ -3165,13 +3165,13 @@ def render_tab2_segment_offer_mix(filtered_customers, filtered_events, filtered_
                         _render_card_mix_horizontal_bar(c)
                         st.markdown(
                             f"""
-                            <div style="height:150px; overflow:hidden; margin:0 0 6px 0; padding:0; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div style="height:150px; overflow:hidden; margin:0 0 6px 0; padding:0; display:flex; flex-direction:column; justify-content:center; gap:10px;">
                                 <div>
-                                    <div style="margin:0 0 4px 0; padding:0; font-size:0.95rem; line-height:1.35;">
+                                    <div style="margin:0 0 5px 0; padding:0; font-size:0.95rem; line-height:1.35;">
                                         <strong>추천 믹스:</strong> BOGO {c['bogo_pct']}% · Discount {c['discount_pct']}% · Informational {c['info_pct']}%
                                     </div>
-                                    <ul style="margin:0; padding-left:1.15rem; line-height:1.32;">
-                                        <li style="margin:0 0 2px 0; padding:0;">{c['hurdle_guide']}</li>
+                                    <ul style="margin:0; padding-left:1.15rem; line-height:1.36;">
+                                        <li style="margin:0 0 3px 0; padding:0;">{c['hurdle_guide']}</li>
                                         <li style="margin:0; padding:0;">{c['channel_guide']}</li>
                                     </ul>
                                 </div>
