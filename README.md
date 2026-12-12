@@ -2,7 +2,7 @@
 
 단순 완료 건수가 아닌 **진성 완료율**과 **세그먼트 반응**을 기준으로 다음 리워드 혜택·채널·타겟 의사결정을 내리기 위해 구축한 Streamlit 시각화 대시보드입니다.
 
-- **Live Dashboard:** [여기에 Streamlit 배포 링크 입력]
+- **Live Dashboard:**(https://reward-benefits-vzyqq5sxqbqhftgstvpavy.streamlit.app/
 - **Data Source:** Maven Analytics Data Playground (`Cafe Rewards Offers`, 약 30일 시뮬레이션 로그)
 
 ---
